@@ -52,23 +52,12 @@ export function EditarAlbum({ album, moedas = 0, classeBotao, etiqueta, children
         <Dialog.Portal>
           <Dialog.Backdrop className="fixed inset-0 z-40 bg-tinta/55" />
           <Dialog.Popup className={FOLHA}>
-            <Dialog.Title className="titulo text-2xl">{album ? `Editar ${album.nome}` : "Novo álbum ou secção"}</Dialog.Title>
+            <Dialog.Title className="titulo text-2xl">{album ? `Editar ${album.nome}` : "Novo álbum"}</Dialog.Title>
             <form onSubmit={guardar} className="flex flex-col gap-4">
               <label className="flex flex-col gap-1.5 text-sm font-semibold">
                 Nome
-                <input name="nome" required autoFocus defaultValue={album?.nome} placeholder="Por exemplo, Álbum 3" className={campo} />
+                <input name="nome" required autoFocus defaultValue={album?.nome} placeholder="Por exemplo, Portugal 1" className={campo} />
               </label>
-              <fieldset>
-                <legend className="mb-1.5 text-sm font-semibold">Tipo</legend>
-                <div className="grid grid-cols-2 gap-1.5">
-                  {([["album", "Álbum"], ["seccao", "Secção"]] as const).map(([valor, nome]) => (
-                    <label key={valor} className="flex min-h-11 cursor-pointer items-center justify-center rounded-campo border-[1.5px] border-borda-campo font-semibold has-checked:border-patina has-checked:bg-patina has-checked:text-parede has-focus-visible:outline-3 has-focus-visible:outline-foco">
-                      <input type="radio" name="tipo" value={valor} defaultChecked={(album?.tipo ?? "album") === valor} className="sr-only" />
-                      {nome}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
               <button type="submit" disabled={aGuardar} className={`${botao()} mt-1`}>
                 {album ? "Guardar alterações" : "Criar"}
               </button>
@@ -77,7 +66,7 @@ export function EditarAlbum({ album, moedas = 0, classeBotao, etiqueta, children
 
             {album && (
               <AlertDialog.Root>
-                <AlertDialog.Trigger className="min-h-11 font-semibold text-cobre underline">Apagar {album.tipo === "album" ? "álbum" : "secção"}</AlertDialog.Trigger>
+                <AlertDialog.Trigger className="min-h-11 font-semibold text-cobre underline">Apagar álbum</AlertDialog.Trigger>
                 <AlertDialog.Portal>
                   <AlertDialog.Backdrop className="fixed inset-0 z-50 bg-tinta/55" />
                   <AlertDialog.Popup className={FOLHA}>

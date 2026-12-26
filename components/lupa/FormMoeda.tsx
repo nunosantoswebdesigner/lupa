@@ -52,7 +52,7 @@ export function FormMoeda({ titulo, moeda, albuns, fotos, escolher, voltar, bota
   }, [leitura]);
 
   const nota = (nome: CampoLido) =>
-    leitura?.[nome].nota && (
+    leitura?.legivel && leitura[nome].nota && (
       <span className={cn("text-sm font-normal", leitura[nome].duvida ? "text-aviso" : "text-texto-2")}>
         {leitura[nome].duvida && "Confirma: "}
         {leitura[nome].nota}
@@ -154,7 +154,7 @@ export function FormMoeda({ titulo, moeda, albuns, fotos, escolher, voltar, bota
             <SeletorEstado inicial={moeda?.estado ?? null} />
           </div>
           <label className={`${ETIQUETA} desk:order-6 desk:col-span-3`}>
-            Álbum ou secção
+            Álbum
             <select name="album" defaultValue={moeda ? (moeda.albumId ?? "") : (albuns[0]?.id ?? "")} className={campo}>
               {albuns.map((a) => (
                 <option key={a.id} value={a.id}>

@@ -75,7 +75,7 @@ export function Barra({ paises, albuns }: Props) {
             </option>
           ))}
         </select>
-        <select aria-label="Álbum ou secção" className={lista("")} value={atuais.get("album") ?? ""} onChange={(e) => escolher("album", e.target.value)}>
+        <select aria-label="Álbum" className={lista("")} value={atuais.get("album") ?? ""} onChange={(e) => escolher("album", e.target.value)}>
           <option value="">Todos os álbuns</option>
           {albuns.map((a) => (
             <option key={a.id} value={a.id}>

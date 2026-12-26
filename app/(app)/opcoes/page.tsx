@@ -12,12 +12,10 @@ export const metadata: Metadata = { title: "Opções" };
 
 export default async function Opcoes() {
   const [utilizador, albuns, moedas] = await Promise.all([obterUtilizador(), obterAlbuns(), obterMoedas()]);
-  const nAlbuns = albuns.filter((a) => a.tipo === "album").length;
-  const nSeccoes = albuns.length - nAlbuns;
-  const resumo = `${nAlbuns} ${nAlbuns === 1 ? "álbum" : "álbuns"} e ${nSeccoes} ${nSeccoes === 1 ? "secção" : "secções"}`;
+  const resumo = `${albuns.length} ${albuns.length === 1 ? "álbum" : "álbuns"}`;
 
   const linhas: [string, NomeIcone, string, string][] = [
-    ["/opcoes/albuns", "album", "Álbuns e secções", resumo],
+    ["/opcoes/albuns", "album", "Álbuns", resumo],
     ["/opcoes/exportar", "exportar", "Exportar coleção", "Folha de cálculo ou PDF com fotos"],
   ];
 

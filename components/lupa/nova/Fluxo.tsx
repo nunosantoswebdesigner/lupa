@@ -300,7 +300,7 @@ function Passos({ albuns, porAlbum, igual }: Props) {
                 </label>
                 <SeletorEstado inicial={null} />
                 <label className={ETIQUETA}>
-                  Álbum ou secção
+                  Álbum
                   <select name="album" value={album} onChange={(e) => setAlbum(e.target.value)} className={campo}>
                     {albuns.map((a) => (
                       <option key={a.id} value={a.id}>

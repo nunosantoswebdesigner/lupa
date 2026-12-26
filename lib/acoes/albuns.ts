@@ -13,13 +13,12 @@ export async function guardarAlbum(id: string | null, dados: FormData) {
   const utilizador = await exigirUtilizador();
   const nome = texto(dados, "nome", 60);
   if (!nome) return;
-  const tipo = dados.get("tipo") === "seccao" ? "seccao" : "album";
 
   if (uuidValido(id)) {
-    await db.update(album).set({ nome, tipo }).where(and(eq(album.id, id), eq(album.utilizadorId, utilizador.id)));
+    await db.update(album).set({ nome }).where(and(eq(album.id, id), eq(album.utilizadorId, utilizador.id)));
   } else {
     const [{ ultima }] = await db.select({ ultima: max(album.ordem) }).from(album).where(eq(album.utilizadorId, utilizador.id));
-    await db.insert(album).values({ utilizadorId: utilizador.id, nome, tipo, ordem: (ultima ?? 0) + 1 });
+    await db.insert(album).values({ utilizadorId: utilizador.id, nome, ordem: (ultima ?? 0) + 1 });
   }
   revalidatePath("/", "layout");
 }

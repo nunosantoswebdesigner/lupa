@@ -18,7 +18,7 @@ export const DESCRICAO_ESTADO: Record<Estado, string> = {
   EXCELENTE: "Sem desgaste visível a olho nu",
 };
 
-export type Album = { id: string; nome: string; tipo: "album" | "seccao"; ordem: number };
+export type Album = { id: string; nome: string; ordem: number };
 
 export type Moeda = {
   id: string;

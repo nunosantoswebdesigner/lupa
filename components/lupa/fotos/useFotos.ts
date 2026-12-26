@@ -15,7 +15,7 @@ export function useFotos(frente: string | null = null, verso: string | null = nu
     { ficheiro: null, url: verso },
   ]);
 
-  async function escolher(ficheiros: FileList | null, primeiro: number) {
+  async function escolher(ficheiros: FileList | File[] | null, primeiro: number) {
     const escolhidas = [...(ficheiros ?? [])].slice(0, 2 - primeiro);
     const prontas = await Promise.all(escolhidas.map(prepararFoto));
     setFotos((atuais) =>

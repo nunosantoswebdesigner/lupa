@@ -42,7 +42,7 @@ export const obterMoedas = cache(async (): Promise<Moeda[]> => {
 export const obterAlbuns = cache(async (): Promise<Album[]> => {
   const { id } = await exigirUtilizador();
   return db
-    .select({ id: album.id, nome: album.nome, tipo: album.tipo, ordem: album.ordem })
+    .select({ id: album.id, nome: album.nome, ordem: album.ordem })
     .from(album)
     .where(eq(album.utilizadorId, id))
     .orderBy(asc(album.ordem), asc(album.id));

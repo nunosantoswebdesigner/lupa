@@ -6,7 +6,7 @@ import { Fluxo } from "@/components/lupa/nova/Fluxo";
 /** Só em desenvolvimento. */
 export default function Exemplo() {
   if (process.env.NODE_ENV === "production") notFound();
-  const albuns = [{ id: "album-1", nome: "Álbum 1", tipo: "album" as const, ordem: 1 }];
+  const albuns = [{ id: "album-1", nome: "Álbum 1", ordem: 1 }];
 
   return (
     <Suspense>

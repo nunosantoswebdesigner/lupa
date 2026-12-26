@@ -14,7 +14,7 @@ import { porEntrada } from "@/lib/dados/posicao";
 import { lugaresDaPagina, totalPaginas } from "@/lib/paginacao-album";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Álbuns e secções" };
+export const metadata: Metadata = { title: "Álbuns" };
 
 export default async function Albuns({ searchParams }: { searchParams: Promise<Parametros> }) {
   const parametros = await searchParams;
@@ -53,10 +53,10 @@ export default async function Albuns({ searchParams }: { searchParams: Promise<P
   return (
     <>
       <Topo
-        titulo="Álbuns e secções"
+        titulo="Álbuns"
         voltar="/opcoes"
         acao={
-          <EditarAlbum etiqueta="Adicionar álbum ou secção" classeBotao="flex size-11 items-center justify-center rounded-full">
+          <EditarAlbum etiqueta="Adicionar álbum" classeBotao="flex size-11 items-center justify-center rounded-full">
             <Icone nome="adicionar" />
           </EditarAlbum>
         }
@@ -94,7 +94,7 @@ export default async function Albuns({ searchParams }: { searchParams: Promise<P
           <div className="pt-3 max-desk:hidden">
             <EditarAlbum classeBotao={botao({ tipo: "secundario" })}>
               <Icone nome="adicionar" tamanho={20} />
-              Adicionar álbum ou secção
+              Adicionar álbum
             </EditarAlbum>
           </div>
         </div>

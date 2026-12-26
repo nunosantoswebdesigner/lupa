@@ -69,7 +69,9 @@ Primeiro **todo o layout, sem funcionalidades nem ligações por trás**. Só no
 - Leitura por IA ligada (26/12/2026): Gemini por REST em `lib/ia/`, `GEMINI_API_KEY` só no servidor; `gemini-3.6-flash`, com `gemini-3.1-flash-lite` de reserva. Sugere só nos campos vazios e não afirma que a moeda existe (falta o catálogo). Simulação antiga em `/nova/exemplo` (só em desenvolvimento). Os termos do Gemini exigem plano pago para quem usa a app na Europa: ativar a faturação antes de o cliente começar.
 - Online em https://lupa-ivory.vercel.app. O domínio tem de estar nos domínios de confiança do Neon Auth, senão o código não é enviado.
 - Estados de conservação (26/12/2026, pedido do Nuno): Muito mau, Mau, Bom, Muito bom, Excelente.
-- Por fazer, já falado com o Nuno: só álbuns (sem secções nem caixas), um por país e numerados ("Portugal 1"), 10 páginas de 3x4 (120 moedas); podem criar-se vazios. Precisa de `pais` no álbum e de tirar o `tipo`.
+- Por fazer, já falado com o Nuno: um álbum por país e numerados ("Portugal 1"), 10 páginas de 3x4 (120 moedas); podem criar-se vazios. Precisa de `pais` no álbum. Secções e caixas já saíram da interface; falta tirar a coluna `tipo` da base de dados.
+- A câmara é da própria app (`components/lupa/nova/useCamara.ts`): abre no círculo, o botão tira a foto e depois do verso avança sozinha.
+- A sessão dura 7 dias e renova-se com o uso (a Neon não deixa mudar). `/entrar` redireciona quem já tem sessão.
 - Numista: o plano gratuito da API dá 2000 pedidos por mês, sem pesquisa por imagem. Falta ler a licença: https://en.numista.com/api/license.php
 - Na Vercel têm de estar todas as variáveis do `.env.local` (incluindo `GEMINI_API_KEY`). Falta SMTP próprio.
 - Base de dados: Neon, projeto `lupa-app` (`still-grass-08390753`), branch `production`, variáveis em `.env.local`. Drizzle com `pg` em `lib/db/`; tabelas `album` e `moeda` (`pnpm db:gerar`, `pnpm db:migrar`); o utilizador é `neon_auth.user`. Pedir confirmação antes de alterar a base de dados.
