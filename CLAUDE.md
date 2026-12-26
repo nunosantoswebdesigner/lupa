@@ -62,6 +62,7 @@ Primeiro **todo o layout, sem funcionalidades nem ligações por trás**. Só no
 ## Estado atual
 
 - `pnpm dev` em http://localhost:3000.
-- Fase 1 feita (faltam a página de álbum, o seletor de estado e a confirmação de apagar, que entram com os ecrãs que os usam). Fase 2: Entrar, boas-vindas, Home e Coleção feitos, com dados de exemplo. Próximo: ficha da moeda, editar e apagar.
+- Fase 1 feita. Fase 2: todos os ecrãs feitos com dados de exemplo, simulados (nada é guardado). Para rever: `/nova?passo=resultado&caso=nao-existe` (casos em `components/lupa/nova/tipos.ts`), `/colecao?exemplo=vazia`, `/opcoes/albuns?exemplo=cheio`. Falta o Nuno aprovar os ecrãs novos e a revisão de acessibilidade e responsivo.
+- No perfil o email é só de leitura: o Neon Auth não deixa a pessoa mudá-lo.
 - Base de dados ligada (26/12/2026): Neon, projeto `lupa-app` (`still-grass-08390753`), branch `production`, variáveis em `.env.local`. Drizzle com `pg` em `lib/db/`. Tabelas `album` e `moeda` criadas (`pnpm db:gerar`, `pnpm db:migrar`); o utilizador é `neon_auth.user`. Pedir confirmação antes de alterar a base de dados.
-- Pendente: commit inicial e push para a `main` (perguntar ao Nuno); verificar a API do Numista.
+- Pendente: push para a `main` (o repositório é público; confirmar com o Nuno antes); verificar a API do Numista.

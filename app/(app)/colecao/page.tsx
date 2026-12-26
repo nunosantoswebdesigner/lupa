@@ -8,7 +8,7 @@ import { Escolher } from "@/components/lupa/colecao/Escolher";
 import { Icone } from "@/components/lupa/Icone";
 import { obterAlbuns, obterMoedas } from "@/lib/dados";
 import { filtrar, um, type Parametros } from "@/lib/dados/filtros";
-import { ano, contagem, paisEAno } from "@/lib/dados/formatar";
+import { ano, contagem, paisEAno, rotulo } from "@/lib/dados/formatar";
 import { NOME_ESTADO, type Moeda } from "@/lib/dados/tipos";
 import { cn } from "@/lib/utils";
 
@@ -63,7 +63,7 @@ export default async function Colecao({ searchParams }: { searchParams: Promise<
                       <Escolher id={m.id} escolhida={ativa} className="flex flex-col gap-2 text-center text-sm leading-snug">
                         <Cavidade foto={m.fotoFrente} className={cn(ativa && "desk:ring-4 desk:ring-patina")} />
                         <span>
-                          <strong className="text-base font-semibold">{m.nome}</strong>
+                          <strong className="text-base font-semibold">{rotulo(m)}</strong>
                           <br />
                           {paisEAno(m)}
                         </span>
@@ -93,7 +93,7 @@ export default async function Colecao({ searchParams }: { searchParams: Promise<
                               // eslint-disable-next-line @next/next/no-img-element
                               <img src={m.fotoFrente} alt="" className="size-10 rounded-full" />
                             )}
-                            {m.nome}
+                            {rotulo(m)}
                           </Escolher>
                         </th>
                         <td className="px-3">{m.pais}</td>
@@ -113,9 +113,9 @@ export default async function Colecao({ searchParams }: { searchParams: Promise<
           <aside aria-label="Resumo da moeda escolhida" className="sticky top-0 flex h-dvh w-[300px] flex-none flex-col gap-4 overflow-y-auto border-l border-linha p-7 max-[1099px]:hidden">
             {escolhida.fotoFrente && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={escolhida.fotoFrente} alt={`${escolhida.nome}, frente`} className="mx-auto size-[200px] rounded-full" />
+              <img src={escolhida.fotoFrente} alt={`${rotulo(escolhida)}, frente`} className="mx-auto size-[200px] rounded-full" />
             )}
-            <h2 className="titulo text-[26px]">{escolhida.nome}</h2>
+            <h2 className="titulo text-[26px]">{rotulo(escolhida)}</h2>
             <dl className="text-[15px]">
               {[
                 ["País", escolhida.pais],

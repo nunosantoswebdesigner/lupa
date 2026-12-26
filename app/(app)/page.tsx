@@ -7,7 +7,7 @@ import { Icone } from "@/components/lupa/Icone";
 import { Simbolo } from "@/components/lupa/Logo";
 import { obterMoedas, obterUtilizador } from "@/lib/dados";
 import { filtrar } from "@/lib/dados/filtros";
-import { ano, contagem, paisEAno } from "@/lib/dados/formatar";
+import { ano, contagem, paisEAno, rotulo } from "@/lib/dados/formatar";
 import type { Moeda } from "@/lib/dados/tipos";
 import { cn } from "@/lib/utils";
 
@@ -91,7 +91,7 @@ export default async function Home() {
               <Link href={`/colecao/${m.id}`} className="flex flex-col gap-1.5 text-center text-[13px] leading-tight desk:gap-2.5 desk:text-sm">
                 <Cavidade foto={m.fotoFrente} />
                 <span>
-                  <strong className="font-semibold desk:text-base">{m.nome}</strong>
+                  <strong className="font-semibold desk:text-base">{rotulo(m)}</strong>
                   <br />
                   <span className="desk:hidden">{ano(m)}</span>
                   <span className="max-desk:hidden">{paisEAno(m)}</span>

@@ -11,6 +11,15 @@ export const NOME_ESTADO: Record<Estado, string> = {
   FDC: "FDC",
 };
 
+export const DESCRICAO_ESTADO: Record<Estado, string> = {
+  REG: "Regular: muito gasta, ainda se identifica",
+  BC: "Bem conservada: desgaste geral, letras legíveis",
+  MBC: "Muito bem conservada: desgaste só nas zonas altas",
+  BELA: "Bela: desgaste ligeiro, quase todo o detalhe",
+  SOBERBA: "Soberba: sem desgaste visível a olho nu",
+  FDC: "Flor de cunho: como saiu da casa da moeda",
+};
+
 export type Album = { id: string; nome: string; tipo: "album" | "seccao"; ordem: number };
 
 export type Moeda = {
