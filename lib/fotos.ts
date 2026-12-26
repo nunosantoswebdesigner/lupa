@@ -12,19 +12,28 @@ export const armazem = () => new Files({ adapter: neon({ bucket: "fotos" }) });
 
 const LIMITE = 15 * 1024 * 1024;
 
-/**
- * Guarda a foto (até 2400 px) e a versão quadrada dos tabuleiros.
- * O sharp não copia os metadados, por isso a localização fica de fora.
- */
-export async function guardarFoto(utilizadorId: string, moedaId: string, lado: "frente" | "verso", ficheiro: File) {
+async function abrir(ficheiro: File) {
   if (ficheiro.size > LIMITE) throw new Error("A foto é demasiado grande.");
   let bytes: Buffer = Buffer.from(await ficheiro.arrayBuffer());
   // O sharp não lê HEIC. A marca "ftyp" com "hei" ou "mif" identifica o formato.
   if (/^ftyp(hei|hev|mif|msf)/.test(bytes.subarray(4, 11).toString("latin1"))) {
     bytes = Buffer.from(await convert({ buffer: bytes as unknown as ArrayBuffer, format: "JPEG", quality: 0.92 }));
   }
+  return sharp(bytes, { limitInputPixels: 60_000_000 }).rotate();
+}
 
-  const imagem = sharp(bytes, { limitInputPixels: 60_000_000 }).rotate();
+/** Versão mais pequena, para enviar à IA. */
+export async function paraLeitura(ficheiro: File) {
+  const imagem = await abrir(ficheiro);
+  return imagem.resize(1600, 1600, { fit: "inside", withoutEnlargement: true }).jpeg({ quality: 88 }).toBuffer();
+}
+
+/**
+ * Guarda a foto (até 2400 px) e a versão quadrada dos tabuleiros.
+ * O sharp não copia os metadados, por isso a localização fica de fora.
+ */
+export async function guardarFoto(utilizadorId: string, moedaId: string, lado: "frente" | "verso", ficheiro: File) {
+  const imagem = await abrir(ficheiro);
   const [original, quadrada] = await Promise.all([
     imagem.clone().resize(2400, 2400, { fit: "inside", withoutEnlargement: true }).jpeg({ quality: 90 }).toBuffer(),
     // Recorte ao centro: a moeda é fotografada dentro do círculo.

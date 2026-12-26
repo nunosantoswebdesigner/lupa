@@ -66,8 +66,9 @@ Primeiro **todo o layout, sem funcionalidades nem ligações por trás**. Só no
 - No perfil o email é só de leitura: o Neon Auth não deixa a pessoa mudá-lo.
 - Dados reais ligados (26/12/2026): entrada por código, `proxy.ts` protege as páginas, leituras filtradas por utilizador (`lib/dados`), ações em `lib/acoes`. Já não há dados de exemplo; moeda sem foto usa `public/sem-foto.svg` (só no código).
 - Fotos no bucket privado `fotos` da Neon, servidas por `/fotos/[id]/[lado]`. Guarda-se a versão até 2400 px e a quadrada de 1200 px, sem metadados.
-- Nova moeda é preenchida à mão. A leitura por IA ainda não existe: o fluxo simulado está em `/nova/exemplo` (só em desenvolvimento). O Nuno vai dar a chave de uma IA gratuita.
+- Leitura por IA ligada (26/12/2026): Gemini por REST em `lib/ia/`, `GEMINI_API_KEY` só no servidor; `gemini-3.6-flash`, com `gemini-3.1-flash-lite` de reserva. Sugere só nos campos vazios e não afirma que a moeda existe (falta o catálogo). Simulação antiga em `/nova/exemplo` (só em desenvolvimento). Os termos do Gemini exigem plano pago para quem usa a app na Europa: ativar a faturação antes de o cliente começar.
+- Online em https://lupa-ivory.vercel.app. O domínio tem de estar nos domínios de confiança do Neon Auth, senão o código não é enviado.
 - Numista: o plano gratuito da API dá 2000 pedidos por mês, sem pesquisa por imagem. Falta ler a licença: https://en.numista.com/api/license.php
-- Antes de publicar: variáveis de ambiente na Vercel (incluindo `NEON_AUTH_COOKIE_SECRET`) e SMTP próprio.
+- Na Vercel têm de estar todas as variáveis do `.env.local` (incluindo `GEMINI_API_KEY`). Falta SMTP próprio.
 - Base de dados: Neon, projeto `lupa-app` (`still-grass-08390753`), branch `production`, variáveis em `.env.local`. Drizzle com `pg` em `lib/db/`; tabelas `album` e `moeda` (`pnpm db:gerar`, `pnpm db:migrar`); o utilizador é `neon_auth.user`. Pedir confirmação antes de alterar a base de dados.
 - Repositório público, por escolha do Nuno: nunca gravar segredos, fotos ou dados reais do cliente.

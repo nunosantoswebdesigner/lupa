@@ -12,6 +12,7 @@ import { Cavidade } from "../Cavidade";
 import { Icone } from "../Icone";
 import { PaginaAlbum } from "../PaginaAlbum";
 import { SeletorEstado } from "../SeletorEstado";
+import { ALer } from "./ALer";
 import { Camara } from "./Camara";
 import { Resultado } from "./Resultado";
 import { CASOS, PASSOS, type Caso, type Passo } from "./tipos";
@@ -122,7 +123,7 @@ function Passos({ albuns, porAlbum, igual }: Props) {
       {passo === "analise" && (
         <Ecra className="desk:hidden">
           <Cabecalho titulo="Nova moeda" voltar={repetir} />
-          <ALer />
+          <ALer foto={EXEMPLO.frente} />
           <Rodape>
             <button type="button" onClick={preencher} className={cn(botao({ tipo: "secundario" }), "flex-1 px-3")}>
               Preencher à mão
@@ -163,7 +164,7 @@ function Passos({ albuns, porAlbum, igual }: Props) {
         <div className="flex flex-col gap-7 bg-feltro p-8 max-desk:hidden">
           <h1 className="titulo text-[38px]">Nova moeda</h1>
           {passo === "analise" ? (
-            <ALer />
+            <ALer foto={EXEMPLO.frente} />
           ) : (
             <>
               <div className="grid grid-cols-2 gap-6">
@@ -409,24 +410,6 @@ function Fotos({ grandes }: { grandes?: boolean }) {
           <figcaption>{l}</figcaption>
         </figure>
       ))}
-    </div>
-  );
-}
-
-function ALer() {
-  return (
-    <div role="status" className="flex flex-1 flex-col items-center justify-center gap-6 bg-feltro px-6 text-center">
-      <div className="relative w-[280px] max-w-full">
-        <Cavidade foto={EXEMPLO.frente} />
-        <span aria-hidden="true" className="absolute top-[30%] left-[42%] size-[50%] animate-pulse">
-          <span className="absolute top-[80%] left-[80%] h-[18px] w-[55%] origin-left rotate-45 rounded-full bg-patina" />
-          <span className="absolute inset-0 rounded-full border-[14px] border-patina bg-parede/20" />
-        </span>
-      </div>
-      <div>
-        <p className="titulo text-2xl">A ler a moeda</p>
-        <p className="mt-1 text-texto-2">Procuro o país, o ano e o valor facial, e vejo se a moeda existe.</p>
-      </div>
     </div>
   );
 }

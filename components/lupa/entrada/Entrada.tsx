@@ -16,9 +16,9 @@ export function Entrada() {
   function pedir(e: FormEvent) {
     e.preventDefault();
     iniciar(async () => {
-      await pedirCodigo(email);
-      setAviso("");
-      setEnviado(true);
+      const r = await pedirCodigo(email);
+      setAviso(r?.erro ?? "");
+      if (!r) setEnviado(true);
     });
   }
 
@@ -42,6 +42,9 @@ export function Entrada() {
         <button type="submit" disabled={ocupado} className={botao()}>
           Enviar código de entrada
         </button>
+        <p role="alert" className="text-sm font-semibold text-cobre empty:hidden">
+          {aviso}
+        </p>
         <p className="text-sm text-texto-2">Não há palavra-passe. Recebes um código no email e entras com ele.</p>
       </form>
     );
@@ -82,8 +85,8 @@ export function Entrada() {
       </button>
       <button type="button" className="min-h-11 text-sm font-semibold text-patina-escura underline" onClick={() =>
           iniciar(async () => {
-            await pedirCodigo(email);
-            setAviso("Enviámos um novo código.");
+            const r = await pedirCodigo(email);
+            setAviso(r?.erro ?? "Enviámos um novo código.");
           })
         }
       >

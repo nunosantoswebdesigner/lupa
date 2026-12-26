@@ -10,10 +10,13 @@ import { db } from "../db";
 import { album, moeda } from "../db/schema";
 import { texto } from "./validar";
 
-/** A resposta é sempre igual, para não revelar quem tem conta. */
+/** Um email sem conta também dá sucesso: o erro só aparece quando o envio falha. */
 export async function pedirCodigo(email: string) {
   const { error } = await codigoPorEmail.emailOtp.sendVerificationOtp({ email: email.trim().toLowerCase(), type: "sign-in" });
-  if (error) console.error("Envio do código:", error.status, error.message);
+  if (error) {
+    console.error("Envio do código:", error.status, error.message);
+    return { erro: "Não foi possível enviar o código. Tenta outra vez daqui a pouco." };
+  }
 }
 
 export async function entrar(email: string, codigo: string) {
