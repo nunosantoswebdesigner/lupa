@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="960 réis, 1815, frente" font-family="Familjen Grotesk, sans-serif">
+<defs>
+<linearGradient id="lupa-rim-prata" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F7F6"/><stop offset="0.5" stop-color="#C9CDCC"/><stop offset="1" stop-color="#8E9594"/></linearGradient>
+<radialGradient id="lupa-campo-prata" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#DDE1E0"/><stop offset="0.45" stop-color="#B3BAB8"/><stop offset="1" stop-color="#8E9594"/></radialGradient>
+<path id="lupa-arco-cima" d="M28 100 A72 72 0 0 1 172 100"/>
+<path id="lupa-arco-baixo" d="M20.5 100 A79.5 79.5 0 0 0 179.5 100"/>
+</defs>
+<circle cx="100" cy="100" r="99" fill="#4F5756"/>
+<circle cx="100" cy="99.4" r="97.6" fill="url(#lupa-rim-prata)"/>
+<circle cx="100" cy="100" r="91.5" fill="none" stroke="#4F5756" stroke-opacity="0.55" stroke-width="3.4" stroke-dasharray="3.4 2.35"/>
+<circle cx="100" cy="100" r="88" fill="url(#lupa-campo-prata)"/>
+<circle cx="100" cy="100" r="88" fill="none" stroke="#4F5756" stroke-opacity="0.35" stroke-width="1"/>
+<g font-size="12.5" font-weight="700" letter-spacing="1.6" text-anchor="middle">
+<g fill="#F6F7F6" transform="translate(-0.7 -0.7)"><text><textPath href="#lupa-arco-cima" startOffset="50%">JOANNES D G PORT</textPath></text><text><textPath href="#lupa-arco-baixo" startOffset="50%">1815</textPath></text></g>
+<g fill="#4F5756"><text><textPath href="#lupa-arco-cima" startOffset="50%">JOANNES D G PORT</textPath></text><text><textPath href="#lupa-arco-baixo" startOffset="50%">1815</textPath></text></g>
+</g>
+<g fill-rule="evenodd" transform="translate(0 0)">
+<path d="M92 92L92 66L82 56L118 56L108 66L108 92L134 92L144 82L144 118L134 108L108 108L108 134L118 144L82 144L92 134L92 108L66 108L56 118L56 82L66 92ZM97 97L71 97L71 103L97 103L97 129L103 129L103 103L129 103L129 97L103 97L103 71L97 71Z" fill="#4F5756" fill-opacity="0.75" transform="translate(1.7 2)"/>
+<path d="M92 92L92 66L82 56L118 56L108 66L108 92L134 92L144 82L144 118L134 108L108 108L108 134L118 144L82 144L92 134L92 108L66 108L56 118L56 82L66 92ZM97 97L71 97L71 103L97 103L97 129L103 129L103 103L129 103L129 97L103 97L103 71L97 71Z" fill="#F6F7F6" transform="translate(-1.1 -1.2)"/>
+<path d="M92 92L92 66L82 56L118 56L108 66L108 92L134 92L144 82L144 118L134 108L108 108L108 134L118 144L82 144L92 134L92 108L66 108L56 118L56 82L66 92ZM97 97L71 97L71 103L97 103L97 129L103 129L103 103L129 103L129 97L103 97L103 71L97 71Z" fill="url(#lupa-rim-prata)"/>
+<path d="M72 72L78 78M128 72L122 78M72 128L78 122M128 128L122 122" fill="none" stroke="#4F5756" stroke-opacity="0.8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g font-weight="700" text-anchor="middle">
+<text x="101.4" y="101.6" font-size="40" fill="#4F5756" fill-opacity="0.75"></text>
+<text x="99.2" y="99.1" font-size="40" fill="#F6F7F6"></text>
+<text x="100" y="100" font-size="40" fill="#3E4645"></text>
+<text x="100" y="119" font-size="14" letter-spacing="1.8" fill="#3E4645"></text>
+</g>
+</svg>

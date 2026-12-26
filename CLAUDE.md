@@ -1,0 +1,67 @@
+# Lupa
+
+App privada para coleções de moedas antigas. Para já, um único cliente. Interface em português de Portugal.
+
+Repo: https://github.com/nunosantoswebdesigner/lupa
+Dono: Nuno. Fala-se em português.
+
+## Leitura obrigatória antes de escrever código
+
+1. `handoff/CLAUDE.md`: regras do projeto (sem emojis, sem preços, filtros por utilizador, páginas de álbum 3x4, a IA sugere e a pessoa confirma).
+2. `handoff/docs/`: `ecras.md`, `dados.md`, `componentes.md`, `pwa.md`.
+3. `AGENTS.md`: esta versão do Next.js tem diferenças. Consulta `node_modules/next/dist/docs/` antes de usar APIs.
+
+A pasta `handoff/` é só material de desenvolvimento: **não entra no git** (está no `.gitignore`). Contém ecrãs em PNG e HTML (`handoff/ecras/`), tokens, logo, ícones, componentes TSX prontos a adaptar e assets da PWA. O original também está em `~/Desktop/lupa-handoff`.
+
+## Stack e decisões já tomadas
+
+- Next.js 16 (App Router, TypeScript), **Server Components** por defeito. Client Components só para interação (lupa, câmara, folhas, troca Tabuleiro/Lista).
+- **pnpm**.
+- **Tailwind 4 e shadcn/ui** (`components.json` já criado). Os tokens do handoff (`handoff/tokens/tokens.css`) ligam-se ao tema do Tailwind. Estilo visual do handoff, não o padrão do shadcn.
+- Base de dados: **Postgres com Drizzle** (Neon ou Supabase). Aprovado. O Nuno dá as chaves quando for preciso.
+- Alojamento: **Vercel**. O domínio não interessa para já.
+- Autenticação: Neon Auth, **só código por email** (sem link nem palavra-passe), em todos os aparelhos. Registo fechado; os utilizadores são criados pela CLI da Neon. Antes de publicar é preciso um serviço de email próprio.
+- IA para ler as fotos: Claude com visão e resposta estruturada. Só no fim.
+- Catálogo: Numista é candidato. Falta verificar condições de uso e limites da API.
+- Texto de boas-vindas: **"Bem-vindo à Lupa"**.
+- `next.config.ts` sem `cacheComponents` nem `partialPrefetching` (foram removidos de propósito). O PostCSS usa `@tailwindcss/postcss`, não `@tailwindcss/turbopack`.
+
+## Estratégia
+
+Primeiro **todo o layout, sem funcionalidades nem ligações por trás**. Só no fim se liga a base de dados e a IA.
+
+- As páginas leem de uma camada de dados (`obterMoedas()`, `obterAlbuns()`, etc.). Na fase de layout devolve **dados de exemplo**. Mais tarde troca-se o interior por base de dados, sem mexer nas páginas.
+- Filtros da coleção no URL (`searchParams`).
+- O Nuno **aprova ponto a ponto** os ecrãs que eu desenhar de novo.
+
+## Ecrãs por desenhar (desenhar no mesmo estilo e pedir aprovação)
+
+- Campo do código de email (desenhado em `/entrar`, falta o Nuno aprovar).
+- Criar, mudar o nome e apagar álbum (folha no mobile, janela no desktop). Apagar álbum não apaga as moedas.
+- Nova moeda quando o catálogo não responde: "não foi possível confirmar", deixa guardar.
+- Boas-vindas em desktop: adaptar do mobile (feito, falta aprovar).
+
+## Plano
+
+- **Fase 0, arranque:** CONCLUÍDA. Projeto criado, shadcn inicializado, `handoff/` copiado, `pnpm build` passa. Falta o commit inicial (por pedir ao Nuno).
+- **Fase 1, base de interface:** tokens e letras (Familjen Grotesk e Figtree via `next/font`), `Icone`, `Logo`, botões, campo, cavidade, tabuleiro, página de álbum 3x4, seletor de estado, folhas e janelas. Menu mobile fixo e menu desktop de 220 px (a mudança perto dos 900 px). Dados de exemplo com as moedas SVG.
+- **Fase 2, ecrãs só de layout:**
+  1. Entrar, link enviado, boas-vindas.
+  2. Home.
+  3. Coleção: tabuleiro, lista, vazia, filtros, pesquisa e resumo lateral no desktop.
+  4. Ficha da moeda com `LupaMoeda`, editar, apagar.
+  5. Nova moeda: fotografar, a ler, 4 resultados, ficha, guardada (fluxo simulado).
+  6. Opções: perfil, álbuns, criar e apagar álbum, exportar.
+  7. Revisão de acessibilidade e responsivo contra os PNG.
+- **Fase 3, PWA:** manifest, ícones, splash, `sw.js`, offline. Testar em Android e iPhone.
+- **Fase 4, base de dados e autenticação:** esquema (utilizador, álbum, moeda), posição calculada com `paginacao-album.ts`, proteção de todas as páginas exceto manifest, ícones, `sw.js` e `offline.html`, Server Actions, leituras sempre filtradas por utilizador.
+- **Fase 5, fotos:** upload, HEIC para JPEG/WebP, recorte quadrado, retirar GPS, armazenamento privado, rota autenticada.
+- **Fase 6, IA e catálogo:** leitura estruturada com confirmação humana, deteção de repetidas, verificação no catálogo.
+- **Fase 7, exportação e fecho:** XLSX, PDF, ZIP com progresso, testes, deploy, verificação da PWA.
+
+## Estado atual
+
+- `pnpm dev` em http://localhost:3000.
+- Fase 1 feita (faltam a página de álbum, o seletor de estado e a confirmação de apagar, que entram com os ecrãs que os usam). Fase 2: Entrar, boas-vindas, Home e Coleção feitos, com dados de exemplo. Próximo: ficha da moeda, editar e apagar.
+- Base de dados ligada (26/12/2026): Neon, projeto `lupa-app` (`still-grass-08390753`), branch `production`, variáveis em `.env.local`. Drizzle com `pg` em `lib/db/`. Tabelas `album` e `moeda` criadas (`pnpm db:gerar`, `pnpm db:migrar`); o utilizador é `neon_auth.user`. Pedir confirmação antes de alterar a base de dados.
+- Pendente: commit inicial e push para a `main` (perguntar ao Nuno); verificar a API do Numista.

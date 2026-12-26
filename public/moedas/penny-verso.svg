@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="1 penny, 1912, verso" font-family="Familjen Grotesk, sans-serif">
+<defs>
+<linearGradient id="lupa-rim-bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3B98C"/><stop offset="0.5" stop-color="#A9713F"/><stop offset="1" stop-color="#6B4021"/></linearGradient>
+<radialGradient id="lupa-campo-bronze" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#CF9C68"/><stop offset="0.45" stop-color="#965F31"/><stop offset="1" stop-color="#6B4021"/></radialGradient>
+<path id="lupa-arco-cima" d="M28 100 A72 72 0 0 1 172 100"/>
+<path id="lupa-arco-baixo" d="M20.5 100 A79.5 79.5 0 0 0 179.5 100"/>
+</defs>
+<circle cx="100" cy="100" r="99" fill="#3A2110"/>
+<circle cx="100" cy="99.4" r="97.6" fill="url(#lupa-rim-bronze)"/>
+<circle cx="100" cy="100" r="91.5" fill="none" stroke="#3A2110" stroke-opacity="0.55" stroke-width="3.4" stroke-dasharray="3.4 2.35"/>
+<circle cx="100" cy="100" r="88" fill="url(#lupa-campo-bronze)"/>
+<circle cx="100" cy="100" r="88" fill="none" stroke="#3A2110" stroke-opacity="0.35" stroke-width="1"/>
+<g font-size="12.5" font-weight="700" letter-spacing="1.6" text-anchor="middle">
+<g fill="#E3B98C" transform="translate(-0.7 -0.7)"><text><textPath href="#lupa-arco-cima" startOffset="50%">GEORGIVS V</textPath></text><text><textPath href="#lupa-arco-baixo" startOffset="50%"></textPath></text></g>
+<g fill="#3A2110"><text><textPath href="#lupa-arco-cima" startOffset="50%">GEORGIVS V</textPath></text><text><textPath href="#lupa-arco-baixo" startOffset="50%"></textPath></text></g>
+</g>
+<g fill-rule="evenodd" transform="translate(0 0)">
+<path d="M80 154C86 147 89 141 88 133C83 136 75 136 72 131C70 127 73 124 71 121C68 119 69 116 71 114C68 112 68 109 71 107C71 105 70 103 67 103C61 103 60 99 63 95C67 89 71 85 70 80C69 76 70 72 72 67C76 56 87 49 102 49C123 49 136 63 136 83C136 97 129 104 127 113C125 123 130 133 141 141C131 152 101 161 80 154Z" fill="#3A2110" fill-opacity="0.75" transform="translate(1.7 2)"/>
+<path d="M80 154C86 147 89 141 88 133C83 136 75 136 72 131C70 127 73 124 71 121C68 119 69 116 71 114C68 112 68 109 71 107C71 105 70 103 67 103C61 103 60 99 63 95C67 89 71 85 70 80C69 76 70 72 72 67C76 56 87 49 102 49C123 49 136 63 136 83C136 97 129 104 127 113C125 123 130 133 141 141C131 152 101 161 80 154Z" fill="#E3B98C" transform="translate(-1.1 -1.2)"/>
+<path d="M80 154C86 147 89 141 88 133C83 136 75 136 72 131C70 127 73 124 71 121C68 119 69 116 71 114C68 112 68 109 71 107C71 105 70 103 67 103C61 103 60 99 63 95C67 89 71 85 70 80C69 76 70 72 72 67C76 56 87 49 102 49C123 49 136 63 136 83C136 97 129 104 127 113C125 123 130 133 141 141C131 152 101 161 80 154Z" fill="url(#lupa-rim-bronze)"/>
+<path d="M73 69C82 74 96 70 101 77C105 84 98 90 101 98M84 56C94 64 112 61 118 72C123 82 115 92 119 104M103 50C117 57 129 66 128 86M76 84C79 82 82 82 85 84M78 88L83 88M104 92C110 88 113 94 109 99C107 102 104 101 104 98M70 108C76 105 82 108 86 113M94 154C105 152 124 148 132 141" fill="none" stroke="#3A2110" stroke-opacity="0.8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g font-weight="700" text-anchor="middle">
+<text x="101.4" y="101.6" font-size="40" fill="#3A2110" fill-opacity="0.75"></text>
+<text x="99.2" y="99.1" font-size="40" fill="#E3B98C"></text>
+<text x="100" y="100" font-size="40" fill="#341C0D"></text>
+<text x="100" y="119" font-size="14" letter-spacing="1.8" fill="#341C0D"></text>
+</g>
+</svg>

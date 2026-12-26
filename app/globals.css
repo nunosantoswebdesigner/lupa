@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Tokens do handoff ligados ao tema do Tailwind. Só há tema claro. */
+@theme {
+  --color-parede: #ffffff;
+  --color-feltro: #dae8e4;
+  --color-cavidade: #bdd4cd;
+  --color-patina: #17695d;
+  --color-patina-escura: #105247;
+  --color-patina-hover: #0e4b42;
+  --color-tinta: #14201d;
+  --color-texto-2: #4a5754;
+  --color-texto-menu: #55625f;
+  --color-linha: #d5dedb;
+  --color-borda-campo: #8fa39e;
+  --color-borda-chip: #b4c2be;
+  --color-cobre: #a3341f;
+  --color-aviso: #8a4b12;
+  --color-foco: #6fb3a6;
+  --radius-campo: 6px;
+  --radius-botao: 8px;
+  --radius-folha: 16px;
+  --shadow-cavidade: inset 0 3px 7px rgba(16, 60, 52, 0.34), inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+  /* O desktop começa quando cabem o menu e o conteúdo. */
+  --breakpoint-desk: 900px;
+}
+
+@theme inline {
+  --font-titulo: var(--fonte-titulo), sans-serif;
+  --font-sans: var(--fonte-texto), sans-serif;
+  /* Nomes que os componentes do shadcn esperam. */
+  --color-background: var(--color-parede);
+  --color-foreground: var(--color-tinta);
+  --color-primary: var(--color-patina);
+  --color-primary-foreground: var(--color-parede);
+  --color-secondary: var(--color-feltro);
+  --color-secondary-foreground: var(--color-tinta);
+  --color-muted: var(--color-feltro);
+  --color-muted-foreground: var(--color-texto-2);
+  --color-accent: var(--color-feltro);
+  --color-accent-foreground: var(--color-patina-escura);
+  --color-destructive: var(--color-cobre);
+  --color-border: var(--color-linha);
+  --color-input: var(--color-borda-campo);
+  --color-ring: var(--color-foco);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 2px;
+  }
+  body {
+    @apply bg-parede font-sans text-tinta antialiased;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .titulo {
+    font-family: var(--font-titulo);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

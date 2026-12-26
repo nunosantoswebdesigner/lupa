@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="D. Carlos I, 500 réis, 1891, verso" font-family="Familjen Grotesk, sans-serif">
+<defs>
+<linearGradient id="lupa-rim-prata" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F7F6"/><stop offset="0.5" stop-color="#C9CDCC"/><stop offset="1" stop-color="#8E9594"/></linearGradient>
+<radialGradient id="lupa-campo-prata" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#DDE1E0"/><stop offset="0.45" stop-color="#B3BAB8"/><stop offset="1" stop-color="#8E9594"/></radialGradient>
+<path id="lupa-arco-cima" d="M28 100 A72 72 0 0 1 172 100"/>
+<path id="lupa-arco-baixo" d="M20.5 100 A79.5 79.5 0 0 0 179.5 100"/>
+</defs>
+<circle cx="100" cy="100" r="99" fill="#4F5756"/>
+<circle cx="100" cy="99.4" r="97.6" fill="url(#lupa-rim-prata)"/>
+<circle cx="100" cy="100" r="91.5" fill="none" stroke="#4F5756" stroke-opacity="0.55" stroke-width="3.4" stroke-dasharray="3.4 2.35"/>
+<circle cx="100" cy="100" r="88" fill="url(#lupa-campo-prata)"/>
+<circle cx="100" cy="100" r="88" fill="none" stroke="#4F5756" stroke-opacity="0.35" stroke-width="1"/>
+<g font-size="12.5" font-weight="700" letter-spacing="1.6" text-anchor="middle">
+<g fill="#F6F7F6" transform="translate(-0.7 -0.7)"><text><textPath href="#lupa-arco-cima" startOffset="50%">500 RÉIS</textPath></text><text><textPath href="#lupa-arco-baixo" startOffset="50%"></textPath></text></g>
+<g fill="#4F5756"><text><textPath href="#lupa-arco-cima" startOffset="50%">500 RÉIS</textPath></text><text><textPath href="#lupa-arco-baixo" startOffset="50%"></textPath></text></g>
+</g>
+<g fill-rule="evenodd" transform="translate(100 106) scale(.9) translate(-100 -98)">
+<path d="M66 72L134 72L134 112C134 134 120 146 100 154C80 146 66 134 66 112ZM74 80L74 112C74 129 85 139 100 145C115 139 126 129 126 112L126 80ZM64 66L60 46L78 56L100 40L122 56L140 46L136 66ZM93 84L107 84L107 95C107 100 104 102 100 104C96 102 93 100 93 95ZM93 108L107 108L107 119C107 124 104 126 100 128C96 126 93 124 93 119ZM77 96L89 96L89 107C89 112 86 114 83 116C80 114 77 112 77 107ZM111 96L123 96L123 107C123 112 120 114 117 116C114 114 111 112 111 107ZM95 131L105 131L105 136L100 141L95 136Z" fill="#4F5756" fill-opacity="0.75" transform="translate(1.7 2)"/>
+<path d="M66 72L134 72L134 112C134 134 120 146 100 154C80 146 66 134 66 112ZM74 80L74 112C74 129 85 139 100 145C115 139 126 129 126 112L126 80ZM64 66L60 46L78 56L100 40L122 56L140 46L136 66ZM93 84L107 84L107 95C107 100 104 102 100 104C96 102 93 100 93 95ZM93 108L107 108L107 119C107 124 104 126 100 128C96 126 93 124 93 119ZM77 96L89 96L89 107C89 112 86 114 83 116C80 114 77 112 77 107ZM111 96L123 96L123 107C123 112 120 114 117 116C114 114 111 112 111 107ZM95 131L105 131L105 136L100 141L95 136Z" fill="#F6F7F6" transform="translate(-1.1 -1.2)"/>
+<path d="M66 72L134 72L134 112C134 134 120 146 100 154C80 146 66 134 66 112ZM74 80L74 112C74 129 85 139 100 145C115 139 126 129 126 112L126 80ZM64 66L60 46L78 56L100 40L122 56L140 46L136 66ZM93 84L107 84L107 95C107 100 104 102 100 104C96 102 93 100 93 95ZM93 108L107 108L107 119C107 124 104 126 100 128C96 126 93 124 93 119ZM77 96L89 96L89 107C89 112 86 114 83 116C80 114 77 112 77 107ZM111 96L123 96L123 107C123 112 120 114 117 116C114 114 111 112 111 107ZM95 131L105 131L105 136L100 141L95 136Z" fill="url(#lupa-rim-prata)"/>
+<path d="M68 61L132 61M97 90L103 90M100 87L100 99M97 114L103 114M100 111L100 123M83 100L83 111M117 100L117 111" fill="none" stroke="#4F5756" stroke-opacity="0.8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g font-weight="700" text-anchor="middle">
+<text x="101.4" y="101.6" font-size="40" fill="#4F5756" fill-opacity="0.75"></text>
+<text x="99.2" y="99.1" font-size="40" fill="#F6F7F6"></text>
+<text x="100" y="100" font-size="40" fill="#3E4645"></text>
+<text x="100" y="119" font-size="14" letter-spacing="1.8" fill="#3E4645"></text>
+</g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Pataco de 40 réis, 1812, verso" font-family="Familjen Grotesk, sans-serif">
+<defs>
+<linearGradient id="lupa-rim-bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3B98C"/><stop offset="0.5" stop-color="#A9713F"/><stop offset="1" stop-color="#6B4021"/></linearGradient>
+<radialGradient id="lupa-campo-bronze" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#CF9C68"/><stop offset="0.45" stop-color="#965F31"/><stop offset="1" stop-color="#6B4021"/></radialGradient>
+<path id="lupa-arco-cima" d="M28 100 A72 72 0 0 1 172 100"/>
+<path id="lupa-arco-baixo" d="M20.5 100 A79.5 79.5 0 0 0 179.5 100"/>
+</defs>
+<circle cx="100" cy="100" r="99" fill="#3A2110"/>
+<circle cx="100" cy="99.4" r="97.6" fill="url(#lupa-rim-bronze)"/>
+<circle cx="100" cy="100" r="91.5" fill="none" stroke="#3A2110" stroke-opacity="0.55" stroke-width="3.4" stroke-dasharray="3.4 2.35"/>
+<circle cx="100" cy="100" r="88" fill="url(#lupa-campo-bronze)"/>
+<circle cx="100" cy="100" r="88" fill="none" stroke="#3A2110" stroke-opacity="0.35" stroke-width="1"/>
+<g font-size="12.5" font-weight="700" letter-spacing="1.6" text-anchor="middle">
+<g fill="#E3B98C" transform="translate(-0.7 -0.7)"><text><textPath href="#lupa-arco-cima" startOffset="50%">UTILITATI PUBLICAE</textPath></text><text><textPath href="#lupa-arco-baixo" startOffset="50%"></textPath></text></g>
+<g fill="#3A2110"><text><textPath href="#lupa-arco-cima" startOffset="50%">UTILITATI PUBLICAE</textPath></text><text><textPath href="#lupa-arco-baixo" startOffset="50%"></textPath></text></g>
+</g>
+<g fill-rule="evenodd" transform="translate(100 110) scale(1.22) translate(-100 -98)">
+<path d="M62 118C50 104 50 82 60 66C64 72 63 78 60 82C66 80 70 84 70 90C64 90 60 94 60 98C66 97 71 101 71 107C66 107 64 110 64 113C70 113 76 117 77 123C70 125 65 122 62 118ZM138 118C150 104 150 82 140 66C136 72 137 78 140 82C134 80 130 84 130 90C136 90 140 94 140 98C134 97 129 101 129 107C134 107 136 110 136 113C130 113 124 117 123 123C130 125 135 122 138 118Z" fill="#3A2110" fill-opacity="0.75" transform="translate(1.7 2)"/>
+<path d="M62 118C50 104 50 82 60 66C64 72 63 78 60 82C66 80 70 84 70 90C64 90 60 94 60 98C66 97 71 101 71 107C66 107 64 110 64 113C70 113 76 117 77 123C70 125 65 122 62 118ZM138 118C150 104 150 82 140 66C136 72 137 78 140 82C134 80 130 84 130 90C136 90 140 94 140 98C134 97 129 101 129 107C134 107 136 110 136 113C130 113 124 117 123 123C130 125 135 122 138 118Z" fill="#E3B98C" transform="translate(-1.1 -1.2)"/>
+<path d="M62 118C50 104 50 82 60 66C64 72 63 78 60 82C66 80 70 84 70 90C64 90 60 94 60 98C66 97 71 101 71 107C66 107 64 110 64 113C70 113 76 117 77 123C70 125 65 122 62 118ZM138 118C150 104 150 82 140 66C136 72 137 78 140 82C134 80 130 84 130 90C136 90 140 94 140 98C134 97 129 101 129 107C134 107 136 110 136 113C130 113 124 117 123 123C130 125 135 122 138 118Z" fill="url(#lupa-rim-bronze)"/>
+<path d="M60 68C54 88 58 112 78 128C88 135 94 137 100 137M140 68C146 88 142 112 122 128C112 135 106 137 100 137" fill="none" stroke="#3A2110" stroke-opacity="0.8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g font-weight="700" text-anchor="middle">
+<text x="101.4" y="122" font-size="48" fill="#3A2110" fill-opacity="0.75">40</text>
+<text x="99.2" y="119.5" font-size="48" fill="#E3B98C">40</text>
+<text x="100" y="120.4" font-size="48" fill="#341C0D">40</text>
+<text x="100" y="139.4" font-size="14" letter-spacing="1.8" fill="#341C0D"></text>
+</g>
+</svg>

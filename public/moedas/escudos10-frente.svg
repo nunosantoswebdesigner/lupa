@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="10 escudos, 1955, frente" font-family="Familjen Grotesk, sans-serif">
+<defs>
+<linearGradient id="lupa-rim-prata" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F7F6"/><stop offset="0.5" stop-color="#C9CDCC"/><stop offset="1" stop-color="#8E9594"/></linearGradient>
+<radialGradient id="lupa-campo-prata" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#DDE1E0"/><stop offset="0.45" stop-color="#B3BAB8"/><stop offset="1" stop-color="#8E9594"/></radialGradient>
+<path id="lupa-arco-cima" d="M28 100 A72 72 0 0 1 172 100"/>
+<path id="lupa-arco-baixo" d="M20.5 100 A79.5 79.5 0 0 0 179.5 100"/>
+</defs>
+<circle cx="100" cy="100" r="99" fill="#4F5756"/>
+<circle cx="100" cy="99.4" r="97.6" fill="url(#lupa-rim-prata)"/>
+<circle cx="100" cy="100" r="91.5" fill="none" stroke="#4F5756" stroke-opacity="0.55" stroke-width="3.4" stroke-dasharray="3.4 2.35"/>
+<circle cx="100" cy="100" r="88" fill="url(#lupa-campo-prata)"/>
+<circle cx="100" cy="100" r="88" fill="none" stroke="#4F5756" stroke-opacity="0.35" stroke-width="1"/>
+<g font-size="12.5" font-weight="700" letter-spacing="1.6" text-anchor="middle">
+<g fill="#F6F7F6" transform="translate(-0.7 -0.7)"><text><textPath href="#lupa-arco-cima" startOffset="50%">REPUBLICA PORTUGUESA</textPath></text><text><textPath href="#lupa-arco-baixo" startOffset="50%">1955</textPath></text></g>
+<g fill="#4F5756"><text><textPath href="#lupa-arco-cima" startOffset="50%">REPUBLICA PORTUGUESA</textPath></text><text><textPath href="#lupa-arco-baixo" startOffset="50%">1955</textPath></text></g>
+</g>
+<g fill-rule="evenodd" transform="translate(0 0)">
+<path d="M56 122L146 122C142 137 134 145 124 147L78 147C67 144 60 134 56 122ZM98 52L102 52L102 122L98 122ZM72 66L75 66L75 122L72 122ZM128 66L131 66L131 122L128 122ZM104 58C122 64 126 80 124 92L104 92ZM96 58C84 64 80 78 82 92L96 92ZM104 96L125 96C125 104 124 112 122 118L104 118ZM96 96L82 96C80 104 80 112 82 118L96 118ZM70 72C60 84 58 98 60 114L70 114ZM133 72C144 84 147 98 146 114L133 114ZM102 44L118 48L102 52Z" fill="#4F5756" fill-opacity="0.75" transform="translate(1.7 2)"/>
+<path d="M56 122L146 122C142 137 134 145 124 147L78 147C67 144 60 134 56 122ZM98 52L102 52L102 122L98 122ZM72 66L75 66L75 122L72 122ZM128 66L131 66L131 122L128 122ZM104 58C122 64 126 80 124 92L104 92ZM96 58C84 64 80 78 82 92L96 92ZM104 96L125 96C125 104 124 112 122 118L104 118ZM96 96L82 96C80 104 80 112 82 118L96 118ZM70 72C60 84 58 98 60 114L70 114ZM133 72C144 84 147 98 146 114L133 114ZM102 44L118 48L102 52Z" fill="#F6F7F6" transform="translate(-1.1 -1.2)"/>
+<path d="M56 122L146 122C142 137 134 145 124 147L78 147C67 144 60 134 56 122ZM98 52L102 52L102 122L98 122ZM72 66L75 66L75 122L72 122ZM128 66L131 66L131 122L128 122ZM104 58C122 64 126 80 124 92L104 92ZM96 58C84 64 80 78 82 92L96 92ZM104 96L125 96C125 104 124 112 122 118L104 118ZM96 96L82 96C80 104 80 112 82 118L96 118ZM70 72C60 84 58 98 60 114L70 114ZM133 72C144 84 147 98 146 114L133 114ZM102 44L118 48L102 52Z" fill="url(#lupa-rim-prata)"/>
+<path d="M112 66L112 86M108 76L118 76M88 68L88 86M84 77L93 77M62 129L142 129M50 152C58 147 64 157 72 152C80 147 86 157 94 152C102 147 108 157 116 152C124 147 130 157 138 152C144 148 148 153 151 152M54 159C64 155 70 163 80 159C90 155 96 163 106 159C116 155 122 163 132 159C138 157 142 160 146 159" fill="none" stroke="#4F5756" stroke-opacity="0.8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g font-weight="700" text-anchor="middle">
+<text x="101.4" y="101.6" font-size="40" fill="#4F5756" fill-opacity="0.75"></text>
+<text x="99.2" y="99.1" font-size="40" fill="#F6F7F6"></text>
+<text x="100" y="100" font-size="40" fill="#3E4645"></text>
+<text x="100" y="119" font-size="14" letter-spacing="1.8" fill="#3E4645"></text>
+</g>
+</svg>
