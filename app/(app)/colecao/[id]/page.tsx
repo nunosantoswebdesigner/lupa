@@ -23,7 +23,7 @@ export default async function Ficha({ params }: PageProps<"/colecao/[id]">) {
 
   const album = albuns.find((a) => a.id === moeda.albumId);
   const posicao = posicaoNoAlbum(moedas, moeda);
-  const estado = moeda.estado && `${NOME_ESTADO[moeda.estado]}, ${DESCRICAO_ESTADO[moeda.estado].split(":")[0].toLowerCase()}`;
+  const estado = moeda.estado && `${NOME_ESTADO[moeda.estado]}, ${DESCRICAO_ESTADO[moeda.estado].toLowerCase()}`;
   const titulo = `Apagar ${rotulo(moeda)}${ano(moeda) ? ` de ${ano(moeda)}` : ""}?`;
   const nFotos = [moeda.fotoFrente, moeda.fotoVerso].filter(Boolean).length;
   const fotos = nFotos === 2 ? "A ficha e as duas fotos são apagadas." : nFotos === 1 ? "A ficha e a foto são apagadas." : "A ficha é apagada.";

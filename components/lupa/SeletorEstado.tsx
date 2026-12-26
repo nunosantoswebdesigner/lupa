@@ -5,7 +5,7 @@ import { useState } from "react";
 import { DESCRICAO_ESTADO, ESTADOS, NOME_ESTADO, type Estado } from "@/lib/dados/tipos";
 import { cn } from "@/lib/utils";
 
-/** Seis botões: 3 por 2 no telemóvel, numa linha no desktop. Tocar outra vez limpa. */
+/** Cinco botões: em duas linhas no telemóvel, numa só no desktop. Tocar outra vez limpa. */
 export function SeletorEstado({ inicial }: { inicial: Estado | null }) {
   const [estado, setEstado] = useState(inicial);
 
@@ -13,7 +13,7 @@ export function SeletorEstado({ inicial }: { inicial: Estado | null }) {
     <fieldset>
       <legend className="mb-1.5 text-sm font-semibold">Estado de conservação</legend>
       <input type="hidden" name="estado" value={estado ?? ""} />
-      <div className="grid grid-cols-3 gap-1.5 min-[1100px]:grid-cols-6">
+      <div className="grid grid-cols-3 gap-1.5 min-[1100px]:grid-cols-5">
         {ESTADOS.map((e) => (
           <button
             key={e}

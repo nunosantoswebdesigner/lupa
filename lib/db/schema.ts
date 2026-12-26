@@ -16,7 +16,7 @@ import {
 import { utilizador } from "./neon-auth";
 
 export const tipoAlbum = pgEnum("tipo_album", ["album", "seccao"]);
-export const estadoMoeda = pgEnum("estado_moeda", ["REG", "BC", "MBC", "BELA", "SOBERBA", "FDC"]);
+export const estadoMoeda = pgEnum("estado_moeda", ["MUITO_MAU", "MAU", "BOM", "MUITO_BOM", "EXCELENTE"]);
 export const verificacaoMoeda = pgEnum("verificacao_moeda", ["existe", "nao_existe", "por_confirmar"]);
 
 const momento = (nome: string) => timestamp(nome, { withTimezone: true }).notNull().defaultNow();

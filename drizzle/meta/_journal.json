@@ -8,6 +8,13 @@
       "when": 1798276838123,
       "tag": "0000_inicial",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798294695571,
+      "tag": "0001_steep_sugar_man",
+      "breakpoints": true
     }
   ]
 }

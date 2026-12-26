@@ -1,23 +1,21 @@
 /** Espelham lib/db/schema.ts.  */
-export const ESTADOS = ["REG", "BC", "MBC", "BELA", "SOBERBA", "FDC"] as const;
+export const ESTADOS = ["MUITO_MAU", "MAU", "BOM", "MUITO_BOM", "EXCELENTE"] as const;
 export type Estado = (typeof ESTADOS)[number];
 
 export const NOME_ESTADO: Record<Estado, string> = {
-  REG: "REG",
-  BC: "BC",
-  MBC: "MBC",
-  BELA: "Bela",
-  SOBERBA: "Soberba",
-  FDC: "FDC",
+  MUITO_MAU: "Muito mau",
+  MAU: "Mau",
+  BOM: "Bom",
+  MUITO_BOM: "Muito bom",
+  EXCELENTE: "Excelente",
 };
 
 export const DESCRICAO_ESTADO: Record<Estado, string> = {
-  REG: "Regular: muito gasta, ainda se identifica",
-  BC: "Bem conservada: desgaste geral, letras legíveis",
-  MBC: "Muito bem conservada: desgaste só nas zonas altas",
-  BELA: "Bela: desgaste ligeiro, quase todo o detalhe",
-  SOBERBA: "Soberba: sem desgaste visível a olho nu",
-  FDC: "Flor de cunho: como saiu da casa da moeda",
+  MUITO_MAU: "Muito gasta ou danificada, custa a identificar",
+  MAU: "Muito gasta, mas identifica-se",
+  BOM: "Desgaste geral, letras legíveis",
+  MUITO_BOM: "Desgaste só nas zonas altas",
+  EXCELENTE: "Sem desgaste visível a olho nu",
 };
 
 export type Album = { id: string; nome: string; tipo: "album" | "seccao"; ordem: number };

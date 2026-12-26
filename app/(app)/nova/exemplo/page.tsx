@@ -10,7 +10,7 @@ export default function Exemplo() {
 
   return (
     <Suspense>
-      <Fluxo albuns={albuns} porAlbum={{}} igual="Álbum 1, página 1, em MBC" />
+      <Fluxo albuns={albuns} porAlbum={{}} igual="Álbum 1, página 1, estado Muito bom" />
     </Suspense>
   );
 }
