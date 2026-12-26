@@ -7,7 +7,7 @@ import { Icone } from "@/components/lupa/Icone";
 import { Simbolo } from "@/components/lupa/Logo";
 import { obterMoedas, obterUtilizador } from "@/lib/dados";
 import { filtrar } from "@/lib/dados/filtros";
-import { ano, contagem, paisEAno, rotulo } from "@/lib/dados/formatar";
+import { ano, contagem, frenteDe, paisEAno, rotulo } from "@/lib/dados/formatar";
 import type { Moeda } from "@/lib/dados/tipos";
 import { cn } from "@/lib/utils";
 
@@ -75,6 +75,17 @@ export default async function Home() {
         </Link>
       </div>
 
+      {moedas.length === 0 && (
+        <div className="flex flex-col items-start gap-3 bg-feltro px-5 py-8 desk:px-9">
+          <h2 className="titulo text-[28px]">O tabuleiro está vazio</h2>
+          <p>Fotografa a primeira moeda, frente e verso.</p>
+          <Link href="/nova" className={botao()}>
+            Guardar primeira moeda
+          </Link>
+        </div>
+      )}
+
+      {moedas.length > 0 && (<>
       <section aria-labelledby="ultimas" className="flex flex-col gap-3.5 bg-feltro px-5 py-[18px] desk:gap-[18px] desk:px-9 desk:pt-6 desk:pb-7">
         <div className="flex items-baseline justify-between">
           <h2 id="ultimas" className="font-semibold desk:font-titulo desk:text-xl">
@@ -89,7 +100,7 @@ export default async function Home() {
           {recentes.map((m, i) => (
             <li key={m.id} className={cn(i === 6 && "max-desk:hidden")}>
               <Link href={`/colecao/${m.id}`} className="flex flex-col gap-1.5 text-center text-[13px] leading-tight desk:gap-2.5 desk:text-sm">
-                <Cavidade foto={m.fotoFrente} />
+                <Cavidade foto={frenteDe(m)} />
                 <span>
                   <strong className="font-semibold desk:text-base">{rotulo(m)}</strong>
                   <br />
@@ -154,6 +165,7 @@ export default async function Home() {
           </section>
         )}
       </div>
+      </>)}
     </>
   );
 }

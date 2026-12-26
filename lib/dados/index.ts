@@ -1,18 +1,49 @@
 /**
  * Camada de dados. As páginas só falam com estas funções.
- * Na fase de layout devolvem dados de exemplo; depois passam a ler da base de dados,
- * sempre filtradas pelo utilizador da sessão.
+ * Todas as leituras são filtradas pelo utilizador da sessão.
  */
-import * as exemplo from "./exemplo";
+import "server-only";
 
-export async function obterUtilizador() {
-  return exemplo.utilizador;
-}
+import { asc, desc, eq } from "drizzle-orm";
+import { cache } from "react";
 
-export async function obterMoedas() {
-  return exemplo.moedas;
-}
+import { exigirUtilizador } from "../auth/sessao";
+import { db } from "../db";
+import { album, moeda } from "../db/schema";
+import type { Album, Moeda } from "./tipos";
 
-export async function obterAlbuns() {
-  return exemplo.albuns;
-}
+export const obterUtilizador = exigirUtilizador;
+
+export const obterMoedas = cache(async (): Promise<Moeda[]> => {
+  const { id } = await exigirUtilizador();
+  const linhas = await db.select().from(moeda).where(eq(moeda.utilizadorId, id)).orderBy(desc(moeda.criadoEm), asc(moeda.id));
+
+  return linhas.map((m) => {
+    // As fotos só se leem pela rota autenticada. A versão muda quando a moeda muda.
+    const foto = (lado: "frente" | "verso") => `/fotos/${m.id}/${lado}?v=${m.alteradoEm.getTime()}`;
+    return {
+      id: m.id,
+      albumId: m.albumId,
+      nome: m.nome,
+      pais: m.pais,
+      valorFacial: m.valorFacial,
+      anoInicio: m.anoInicio,
+      anoFim: m.anoFim,
+      estado: m.estado,
+      notas: m.notas,
+      fotoFrente: m.fotoFrenteQuadrada ? foto("frente") : null,
+      fotoVerso: m.fotoVersoQuadrada ? foto("verso") : null,
+      criadoEm: m.criadoEm.toISOString(),
+      entrouNoAlbumEm: m.entrouNoAlbumEm.toISOString(),
+    };
+  });
+});
+
+export const obterAlbuns = cache(async (): Promise<Album[]> => {
+  const { id } = await exigirUtilizador();
+  return db
+    .select({ id: album.id, nome: album.nome, tipo: album.tipo, ordem: album.ordem })
+    .from(album)
+    .where(eq(album.utilizadorId, id))
+    .orderBy(asc(album.ordem), asc(album.id));
+});

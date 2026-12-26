@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 
 import { botao, campo } from "@/components/lupa/botao";
 import { Cavidade } from "@/components/lupa/Cavidade";
 import { Simbolo } from "@/components/lupa/Logo";
+import { concluirBoasVindas } from "@/lib/acoes/conta";
 import { obterUtilizador } from "@/lib/dados";
 
 export const metadata: Metadata = { title: "Bem-vindo" };
 
-async function guardar() {
-  "use server";
-  // Fase de layout: o nome ainda não é guardado.
-  redirect("/");
-}
+// Depende de quem tem sessão: nunca é gerado no build.
+export const dynamic = "force-dynamic";
 
 export default async function BoasVindas() {
   const utilizador = await obterUtilizador();
@@ -35,7 +32,7 @@ export default async function BoasVindas() {
         <Cavidade />
       </div>
 
-      <form action={guardar} className="flex flex-1 flex-col gap-6 px-6 pt-7 pb-[calc(24px+env(safe-area-inset-bottom))] desk:flex-none">
+      <form action={concluirBoasVindas} className="flex flex-1 flex-col gap-6 px-6 pt-7 pb-[calc(24px+env(safe-area-inset-bottom))] desk:flex-none">
         <label className="flex flex-col gap-1.5 text-sm font-semibold">
           O teu nome
           <input name="nome" required autoComplete="name" defaultValue={utilizador.nome} className={campo} />

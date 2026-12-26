@@ -36,7 +36,7 @@ export function filtrar(moedas: Moeda[], p: Parametros) {
     if (!Number.isNaN(de) && (m.anoFim === null || m.anoFim < de)) return false;
     if (!Number.isNaN(ate) && (m.anoInicio === null || m.anoInicio > ate)) return false;
     if (falta === "dados" && !faltamDados(m)) return false;
-    if (falta === "verso" && m.fotoVerso) return false;
+    if (falta === "verso" && (!m.fotoFrente || m.fotoVerso)) return false;
     return true;
   });
 

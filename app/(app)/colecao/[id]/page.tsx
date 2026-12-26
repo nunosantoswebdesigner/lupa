@@ -1,24 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 
 import { botao } from "@/components/lupa/botao";
 import { Apagar } from "@/components/lupa/ficha/Apagar";
 import { MiniPagina } from "@/components/lupa/ficha/MiniPagina";
 import { Icone } from "@/components/lupa/Icone";
 import { LupaMoeda } from "@/components/lupa/LupaMoeda";
+import { apagarMoeda } from "@/lib/acoes/moedas";
 import { obterAlbuns, obterMoedas } from "@/lib/dados";
-import { ano, rotulo } from "@/lib/dados/formatar";
+import { ano, rotulo, SEM_FOTO } from "@/lib/dados/formatar";
 import { posicaoNoAlbum } from "@/lib/dados/posicao";
 import { DESCRICAO_ESTADO, NOME_ESTADO } from "@/lib/dados/tipos";
 
 export const metadata: Metadata = { title: "Ficha da moeda" };
-
-async function apagar() {
-  "use server";
-  // Fase de layout: nada é apagado.
-  redirect("/colecao");
-}
 
 export default async function Ficha({ params }: PageProps<"/colecao/[id]">) {
   const { id } = await params;
@@ -30,7 +25,8 @@ export default async function Ficha({ params }: PageProps<"/colecao/[id]">) {
   const posicao = posicaoNoAlbum(moedas, moeda);
   const estado = moeda.estado && `${NOME_ESTADO[moeda.estado]}, ${DESCRICAO_ESTADO[moeda.estado].split(":")[0].toLowerCase()}`;
   const titulo = `Apagar ${rotulo(moeda)}${ano(moeda) ? ` de ${ano(moeda)}` : ""}?`;
-  const fotos = moeda.fotoFrente && moeda.fotoVerso ? "A ficha e as duas fotos são apagadas." : "A ficha e a foto são apagadas.";
+  const nFotos = [moeda.fotoFrente, moeda.fotoVerso].filter(Boolean).length;
+  const fotos = nFotos === 2 ? "A ficha e as duas fotos são apagadas." : nFotos === 1 ? "A ficha e a foto são apagadas." : "A ficha é apagada.";
   const aviso = album ? `${fotos} As moedas seguintes em ${album.nome} avançam um lugar.` : fotos;
 
   const linhas = [
@@ -47,7 +43,12 @@ export default async function Ficha({ params }: PageProps<"/colecao/[id]">) {
           <Icone nome="voltar" tamanho={20} />
           <span className="max-desk:hidden">Coleção</span>
         </Link>
-        {moeda.fotoFrente && <LupaMoeda key={moeda.id} frente={moeda.fotoFrente} verso={moeda.fotoVerso} descricao={moeda.nome} />}
+        {moeda.fotoFrente ? (
+          <LupaMoeda key={moeda.fotoFrente} frente={moeda.fotoFrente} verso={moeda.fotoVerso} descricao={moeda.nome} />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={SEM_FOTO} alt="Sem foto" className="size-60 rounded-full" />
+        )}
       </div>
 
       <div className="flex flex-col px-5 py-5 desk:px-10 desk:py-11">
@@ -85,7 +86,7 @@ export default async function Ficha({ params }: PageProps<"/colecao/[id]">) {
             <Icone nome="editar" tamanho={18} />
             Editar
           </Link>
-          <Apagar titulo={titulo} aviso={aviso} acao={apagar} />
+          <Apagar titulo={titulo} aviso={aviso} acao={apagarMoeda.bind(null, moeda.id)} />
         </div>
       </div>
     </div>

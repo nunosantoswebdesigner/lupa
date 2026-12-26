@@ -62,7 +62,12 @@ Primeiro **todo o layout, sem funcionalidades nem ligações por trás**. Só no
 ## Estado atual
 
 - `pnpm dev` em http://localhost:3000.
-- Fase 1 feita. Fase 2: todos os ecrãs feitos com dados de exemplo, simulados (nada é guardado). Para rever: `/nova?passo=resultado&caso=nao-existe` (casos em `components/lupa/nova/tipos.ts`), `/colecao?exemplo=vazia`, `/opcoes/albuns?exemplo=cheio`. Falta o Nuno aprovar os ecrãs novos e a revisão de acessibilidade e responsivo.
+- Fase 1 feita. Fase 2: todos os ecrãs feitos. Para rever a leitura simulada: `/nova/exemplo?passo=resultado&caso=nao-existe` (casos em `components/lupa/nova/tipos.ts`). Falta o Nuno aprovar os ecrãs novos e a revisão de acessibilidade e responsivo.
 - No perfil o email é só de leitura: o Neon Auth não deixa a pessoa mudá-lo.
-- Base de dados ligada (26/12/2026): Neon, projeto `lupa-app` (`still-grass-08390753`), branch `production`, variáveis em `.env.local`. Drizzle com `pg` em `lib/db/`. Tabelas `album` e `moeda` criadas (`pnpm db:gerar`, `pnpm db:migrar`); o utilizador é `neon_auth.user`. Pedir confirmação antes de alterar a base de dados.
-- Pendente: push para a `main` (o repositório é público; confirmar com o Nuno antes); verificar a API do Numista.
+- Dados reais ligados (26/12/2026): entrada por código, `proxy.ts` protege as páginas, leituras filtradas por utilizador (`lib/dados`), ações em `lib/acoes`. Já não há dados de exemplo; moeda sem foto usa `public/sem-foto.svg` (só no código).
+- Fotos no bucket privado `fotos` da Neon, servidas por `/fotos/[id]/[lado]`. Guarda-se a versão até 2400 px e a quadrada de 1200 px, sem metadados.
+- Nova moeda é preenchida à mão. A leitura por IA ainda não existe: o fluxo simulado está em `/nova/exemplo` (só em desenvolvimento). O Nuno vai dar a chave de uma IA gratuita.
+- Numista: o plano gratuito da API dá 2000 pedidos por mês, sem pesquisa por imagem. Falta ler a licença: https://en.numista.com/api/license.php
+- Antes de publicar: variáveis de ambiente na Vercel (incluindo `NEON_AUTH_COOKIE_SECRET`) e SMTP próprio.
+- Base de dados: Neon, projeto `lupa-app` (`still-grass-08390753`), branch `production`, variáveis em `.env.local`. Drizzle com `pg` em `lib/db/`; tabelas `album` e `moeda` (`pnpm db:gerar`, `pnpm db:migrar`); o utilizador é `neon_auth.user`. Pedir confirmação antes de alterar a base de dados.
+- Repositório público, por escolha do Nuno: nunca gravar segredos, fotos ou dados reais do cliente.

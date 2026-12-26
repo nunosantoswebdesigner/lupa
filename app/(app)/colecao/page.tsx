@@ -8,7 +8,7 @@ import { Escolher } from "@/components/lupa/colecao/Escolher";
 import { Icone } from "@/components/lupa/Icone";
 import { obterAlbuns, obterMoedas } from "@/lib/dados";
 import { filtrar, um, type Parametros } from "@/lib/dados/filtros";
-import { ano, contagem, paisEAno, rotulo } from "@/lib/dados/formatar";
+import { ano, contagem, frenteDe, paisEAno, rotulo, SEM_FOTO } from "@/lib/dados/formatar";
 import { NOME_ESTADO, type Moeda } from "@/lib/dados/tipos";
 import { cn } from "@/lib/utils";
 
@@ -16,10 +16,7 @@ export const metadata: Metadata = { title: "Coleção" };
 
 export default async function Colecao({ searchParams }: { searchParams: Promise<Parametros> }) {
   const parametros = await searchParams;
-  const [todas, albuns] = await Promise.all([obterMoedas(), obterAlbuns()]);
-  // Só em desenvolvimento: /colecao?exemplo=vazia mostra o ecrã de coleção vazia.
-  const moedas = process.env.NODE_ENV !== "production" && um(parametros.exemplo) === "vazia" ? [] : todas;
-
+  const [moedas, albuns] = await Promise.all([obterMoedas(), obterAlbuns()]);
   if (moedas.length === 0) return <Vazia />;
 
   const visiveis = filtrar(moedas, parametros);
@@ -61,7 +58,7 @@ export default async function Colecao({ searchParams }: { searchParams: Promise<
                   return (
                     <li key={m.id}>
                       <Escolher id={m.id} escolhida={ativa} className="flex flex-col gap-2 text-center text-sm leading-snug">
-                        <Cavidade foto={m.fotoFrente} className={cn(ativa && "desk:ring-4 desk:ring-patina")} />
+                        <Cavidade foto={frenteDe(m)} className={cn(ativa && "desk:ring-4 desk:ring-patina")} />
                         <span>
                           <strong className="text-base font-semibold">{rotulo(m)}</strong>
                           <br />
@@ -89,10 +86,8 @@ export default async function Colecao({ searchParams }: { searchParams: Promise<
                       <tr key={m.id} className={cn("border-b border-linha", m.id === escolhida.id && "bg-feltro/50")}>
                         <th scope="row" className="px-3 py-2.5 text-left">
                           <Escolher id={m.id} escolhida={m.id === escolhida.id} className="flex min-h-10 items-center gap-3 font-semibold">
-                            {m.fotoFrente && (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img src={m.fotoFrente} alt="" className="size-10 rounded-full" />
-                            )}
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={frenteDe(m)} alt="" className="size-10 rounded-full" />
                             {rotulo(m)}
                           </Escolher>
                         </th>
@@ -111,10 +106,8 @@ export default async function Colecao({ searchParams }: { searchParams: Promise<
 
         {escolhida && (
           <aside aria-label="Resumo da moeda escolhida" className="sticky top-0 flex h-dvh w-[300px] flex-none flex-col gap-4 overflow-y-auto border-l border-linha p-7 max-[1099px]:hidden">
-            {escolhida.fotoFrente && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={escolhida.fotoFrente} alt={`${rotulo(escolhida)}, frente`} className="mx-auto size-[200px] rounded-full" />
-            )}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={escolhida.fotoFrente ?? SEM_FOTO} alt={`${rotulo(escolhida)}, frente`} className="mx-auto size-[200px] rounded-full" />
             <h2 className="titulo text-[26px]">{rotulo(escolhida)}</h2>
             <dl className="text-[15px]">
               {[

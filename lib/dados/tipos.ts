@@ -1,4 +1,4 @@
-/** Espelham lib/db/schema.ts. Na fase de layout vêm de lib/dados/exemplo.ts. */
+/** Espelham lib/db/schema.ts.  */
 export const ESTADOS = ["REG", "BC", "MBC", "BELA", "SOBERBA", "FDC"] as const;
 export type Estado = (typeof ESTADOS)[number];
 
@@ -35,6 +35,7 @@ export type Moeda = {
   fotoFrente: string | null;
   fotoVerso: string | null;
   criadoEm: string;
+  entrouNoAlbumEm: string;
 };
 
 export type Utilizador = { nome: string; email: string };

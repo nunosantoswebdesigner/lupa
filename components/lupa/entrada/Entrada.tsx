@@ -1,39 +1,34 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState, type FormEvent } from "react";
+import { useState, useTransition, type FormEvent } from "react";
 
+import { entrar as entrarComCodigo, pedirCodigo } from "@/lib/acoes/conta";
 import { botao, campo } from "../botao";
 
-/**
- * Entrada só com código enviado por email.
- * Nesta fase é simulada: não envia nada e aceita qualquer código de 6 algarismos.
- */
+/** Entrada só com o código enviado por email. */
 export function Entrada() {
-  return (
-    <Suspense>
-      <Passos />
-    </Suspense>
-  );
-}
-
-function Passos() {
-  const router = useRouter();
-  // ?passo=codigo abre logo o segundo ecrã, para o poder rever.
-  const inicial = useSearchParams().get("passo") === "codigo";
   const [email, setEmail] = useState("");
-  const [enviado, setEnviado] = useState(inicial);
+  const [enviado, setEnviado] = useState(false);
   const [codigo, setCodigo] = useState("");
-  const [reenviado, setReenviado] = useState(false);
+  const [aviso, setAviso] = useState("");
+  const [ocupado, iniciar] = useTransition();
 
   function pedir(e: FormEvent) {
     e.preventDefault();
-    setEnviado(true);
+    iniciar(async () => {
+      await pedirCodigo(email);
+      setAviso("");
+      setEnviado(true);
+    });
   }
 
   function entrar(e: FormEvent) {
     e.preventDefault();
-    router.push("/boas-vindas");
+    setAviso("");
+    iniciar(async () => {
+      const r = await entrarComCodigo(email, codigo);
+      if (r?.erro) setAviso(r.erro);
+    });
   }
 
   if (!enviado) {
@@ -44,7 +39,7 @@ function Passos() {
           Email
           <input type="email" required autoComplete="email" placeholder="nome@exemplo.pt" value={email} onChange={(e) => setEmail(e.target.value)} className={campo} />
         </label>
-        <button type="submit" className={botao()}>
+        <button type="submit" disabled={ocupado} className={botao()}>
           Enviar código de entrada
         </button>
         <p className="text-sm text-texto-2">Não há palavra-passe. Recebes um código no email e entras com ele.</p>
@@ -71,7 +66,7 @@ function Passos() {
           className={`${campo} h-14 text-center text-2xl tracking-[0.5em]`}
         />
       </label>
-      <button type="submit" className={botao()}>
+      <button type="submit" disabled={ocupado} className={botao()}>
         Entrar
       </button>
       <button
@@ -80,16 +75,22 @@ function Passos() {
         onClick={() => {
           setEnviado(false);
           setCodigo("");
-          setReenviado(false);
+          setAviso("");
         }}
       >
         Usar outro email
       </button>
-      <button type="button" className="min-h-11 text-sm font-semibold text-patina-escura underline" onClick={() => setReenviado(true)}>
+      <button type="button" className="min-h-11 text-sm font-semibold text-patina-escura underline" onClick={() =>
+          iniciar(async () => {
+            await pedirCodigo(email);
+            setAviso("Enviámos um novo código.");
+          })
+        }
+      >
         Enviar novo código
       </button>
       <p role="status" className="text-center text-sm text-texto-2">
-        {reenviado && "Enviámos um novo código."}
+        {aviso}
       </p>
     </form>
   );

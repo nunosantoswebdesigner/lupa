@@ -29,8 +29,8 @@ const ETIQUETA = "flex flex-col gap-1.5 text-sm font-semibold";
 const NOTA = "text-sm font-normal";
 
 /**
- * Nova moeda, toda simulada: não há câmara, leitura nem gravação.
- * Para rever um ecrã: ?passo=resultado&caso=nao-existe
+ * Simulação da leitura por IA, para rever os ecrãs: /nova/exemplo?passo=resultado&caso=nao-existe
+ * Não lê nem grava nada. Os ecrãs passam para NovaMoeda quando a IA for ligada.
  */
 export function Fluxo(props: Props) {
   // A chave recomeça o fluxo quando o endereço muda.
@@ -75,11 +75,11 @@ function Passos({ albuns, porAlbum, igual }: Props) {
   function guardar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const botaoUsado = (e.nativeEvent as SubmitEvent).submitter;
-    if (botaoUsado?.getAttribute("value") === "outra") router.push(`/nova?n=${Date.now()}`);
+    if (botaoUsado?.getAttribute("value") === "outra") router.push(`/nova/exemplo?n=${Date.now()}`);
     else setPasso("guardada");
   }
 
-  const repetir = () => router.push(`/nova?n=${Date.now()}`);
+  const repetir = () => router.push(`/nova/exemplo?n=${Date.now()}`);
 
   if (passo === "guardada") {
     const anteriores = porAlbum[album] ?? [];
@@ -96,7 +96,7 @@ function Passos({ albuns, porAlbum, igual }: Props) {
           {nome && <PaginaAlbum lugares={lugaresDaPagina(lista, pagina)} destaque={anteriores.length % POR_PAGINA} className="max-w-[310px]" />}
         </div>
         <Rodape>
-          <Link href="/colecao/carlos" className={cn(botao({ tipo: "secundario" }), "flex-1")}>
+          <Link href="/colecao" className={cn(botao({ tipo: "secundario" }), "flex-1")}>
             Ver ficha
           </Link>
           <button type="button" onClick={repetir} className={cn(botao(), "flex-1")}>
@@ -343,7 +343,7 @@ function Passos({ albuns, porAlbum, igual }: Props) {
                   </>
                 ) : caso === "repetida" ? (
                   <>
-                    <Link href="/colecao/carlos" className={cn(botao({ tipo: "secundario" }), "flex-1 px-3")}>
+                    <Link href="/colecao" className={cn(botao({ tipo: "secundario" }), "flex-1 px-3")}>
                       Ver a que tenho
                     </Link>
                     <button key="repetida" type="button" onClick={() => setPasso("completar")} className={cn(botao(), "flex-1 px-3")}>

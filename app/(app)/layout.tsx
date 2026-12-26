@@ -1,6 +1,9 @@
 import { Menu } from "@/components/lupa/Menu";
 import { obterUtilizador } from "@/lib/dados";
 
+// Depende de quem tem sessão: nunca é gerado no build.
+export const dynamic = "force-dynamic";
+
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const utilizador = await obterUtilizador();
 

@@ -1,13 +1,7 @@
-import { redirect } from "next/navigation";
+import { guardarPerfil } from "@/lib/acoes/conta";
 
 import type { Utilizador } from "@/lib/dados/tipos";
 import { botao, campo } from "../botao";
-
-async function guardar() {
-  "use server";
-  // Fase de layout: o nome ainda não é guardado.
-  redirect("/opcoes");
-}
 
 export function Avatar({ nome, className }: { nome: string; className: string }) {
   return (
@@ -19,7 +13,7 @@ export function Avatar({ nome, className }: { nome: string; className: string })
 
 export function Perfil({ utilizador }: { utilizador: Utilizador }) {
   return (
-    <form action={guardar} className="flex flex-1 flex-col gap-4 desk:flex-none">
+    <form action={guardarPerfil} className="flex flex-1 flex-col gap-4 desk:flex-none">
       <Avatar nome={utilizador.nome} className="size-24 self-center text-4xl desk:size-20 desk:self-start desk:text-3xl" />
       <label className="flex flex-col gap-1.5 text-sm font-semibold">
         Nome

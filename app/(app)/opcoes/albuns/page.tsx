@@ -9,7 +9,8 @@ import { PaginaAlbum } from "@/components/lupa/PaginaAlbum";
 import { Topo } from "@/components/lupa/Topo";
 import { obterAlbuns, obterMoedas } from "@/lib/dados";
 import { um, type Parametros } from "@/lib/dados/filtros";
-import { contagem } from "@/lib/dados/formatar";
+import { contagem, frenteDe } from "@/lib/dados/formatar";
+import { porEntrada } from "@/lib/dados/posicao";
 import { lugaresDaPagina, totalPaginas } from "@/lib/paginacao-album";
 import { cn } from "@/lib/utils";
 
@@ -17,15 +18,14 @@ export const metadata: Metadata = { title: "Álbuns e secções" };
 
 export default async function Albuns({ searchParams }: { searchParams: Promise<Parametros> }) {
   const parametros = await searchParams;
-  const [albuns, todas] = await Promise.all([obterAlbuns(), obterMoedas()]);
-
-  // Só em desenvolvimento: ?exemplo=cheio repete as moedas para se verem várias páginas.
-  const cheio = process.env.NODE_ENV !== "production" && um(parametros.exemplo) === "cheio";
-  const moedas = cheio ? Array.from({ length: 8 }, (_, i) => todas.map((m) => ({ ...m, id: `${m.id}-${i}` }))).flat() : todas;
+  const [albuns, moedas] = await Promise.all([obterAlbuns(), obterMoedas()]);
 
   const escolhido = albuns.find((a) => a.id === um(parametros.album)) ?? albuns[0];
   const doAlbum = (id: string) =>
-    moedas.filter((m) => m.albumId === id).sort((a, b) => a.criadoEm.localeCompare(b.criadoEm) || a.id.localeCompare(b.id));
+    moedas
+      .filter((m) => m.albumId === id)
+      .sort(porEntrada)
+      .map((m) => ({ ...m, fotoFrente: frenteDe(m) }));
   const conteudo = escolhido ? doAlbum(escolhido.id) : [];
   const total = totalPaginas(conteudo.length);
   // Abre na última página, onde entram as moedas novas.
@@ -33,8 +33,7 @@ export default async function Albuns({ searchParams }: { searchParams: Promise<P
   const pagina = Number.isNaN(pedida) ? total : Math.max(1, Math.min(total, pedida));
   const semAlbum = moedas.filter((m) => !m.albumId).length;
 
-  const endereco = (album: string, p?: number) =>
-    `/opcoes/albuns?album=${album}${p ? `&pagina=${p}` : ""}${cheio ? "&exemplo=cheio" : ""}`;
+  const endereco = (album: string, p?: number) => `/opcoes/albuns?album=${album}${p ? `&pagina=${p}` : ""}`;
 
   // No desktop vê-se o álbum aberto: duas páginas.
   const esquerda = pagina % 2 === 0 ? pagina - 1 : pagina;
@@ -99,6 +98,10 @@ export default async function Albuns({ searchParams }: { searchParams: Promise<P
             </EditarAlbum>
           </div>
         </div>
+
+        {!escolhido && (
+          <p className="px-5 py-4 text-texto-2 desk:px-9">Ainda não há álbuns. Cria o primeiro.</p>
+        )}
 
         {escolhido && (
           <section aria-label={`Páginas de ${escolhido.nome}`} className="flex flex-1 flex-col items-center gap-3 bg-feltro px-5 py-4 desk:px-9 desk:py-6">

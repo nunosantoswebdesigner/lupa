@@ -1,12 +1,5 @@
-import { redirect } from "next/navigation";
-
+import { sair } from "@/lib/acoes/conta";
 import { Icone } from "../Icone";
-
-async function sair() {
-  "use server";
-  // Fase de layout: ainda não há sessão para terminar.
-  redirect("/entrar");
-}
 
 export function Sair() {
   return (

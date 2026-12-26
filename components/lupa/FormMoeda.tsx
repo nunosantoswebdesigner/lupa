@@ -1,0 +1,155 @@
+"use client";
+
+import Link from "next/link";
+import { useState, useTransition, type FormEvent } from "react";
+
+import { ano } from "@/lib/dados/formatar";
+import type { Album, Moeda } from "@/lib/dados/tipos";
+import { cn } from "@/lib/utils";
+import { botao, campo } from "./botao";
+import { Cavidade } from "./Cavidade";
+import type { Foto } from "./fotos/useFotos";
+import { Icone } from "./Icone";
+import { SeletorEstado } from "./SeletorEstado";
+
+type Props = {
+  titulo: string;
+  moeda?: Moeda;
+  albuns: Album[];
+  fotos: Foto[];
+  escolher: (ficheiros: FileList | null, primeiro: number) => void;
+  voltar: { href: string } | { acao: () => void };
+  botaoGuardar: string;
+  guardar: (dados: FormData) => Promise<{ erro: string } | void>;
+};
+
+const ETIQUETA = "flex flex-col gap-1.5 text-sm font-semibold";
+const LADOS = ["Frente", "Verso"] as const;
+
+/** Ficha editável, com as duas fotos. Serve para criar e para editar. */
+export function FormMoeda({ titulo, moeda, albuns, fotos, escolher, voltar, botaoGuardar, guardar }: Props) {
+  const [erro, setErro] = useState("");
+  const [aGuardar, iniciar] = useTransition();
+
+  function submeter(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const dados = new FormData(e.currentTarget);
+    fotos.forEach((f, i) => f.ficheiro && dados.set(LADOS[i].toLowerCase(), f.ficheiro));
+    setErro("");
+    iniciar(async () => {
+      const r = await guardar(dados);
+      if (r?.erro) setErro(r.erro);
+    });
+  }
+
+  const redondo = "flex size-11 items-center justify-center rounded-full";
+
+  return (
+    // No telemóvel ocupa o ecrã todo, sem o menu.
+    <form
+      onSubmit={submeter}
+      className="flex flex-col bg-parede max-desk:fixed max-desk:inset-0 max-desk:z-30 max-desk:overflow-y-auto desk:min-h-dvh min-[1100px]:grid min-[1100px]:grid-cols-2"
+    >
+      <header className="flex items-center gap-2 px-3 pt-[calc(16px+env(safe-area-inset-top))] pb-3 desk:hidden">
+        {"href" in voltar ? (
+          <Link href={voltar.href} aria-label="Voltar" className={redondo}>
+            <Icone nome="voltar" />
+          </Link>
+        ) : (
+          <button type="button" onClick={voltar.acao} aria-label="Voltar" className={redondo}>
+            <Icone nome="voltar" />
+          </button>
+        )}
+        <p className="titulo text-xl">{titulo}</p>
+      </header>
+
+      <div
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => {
+          e.preventDefault();
+          escolher(e.dataTransfer.files, 0);
+        }}
+        className="flex flex-col gap-7 bg-feltro px-5 py-4 desk:p-8"
+      >
+        <h1 className="titulo text-[38px] max-desk:hidden">{titulo}</h1>
+        <div className="grid grid-cols-2 gap-4 desk:gap-6">
+          {LADOS.map((lado, i) => (
+            <div key={lado} className="flex flex-col items-center gap-2 desk:gap-3">
+              <div className="w-full max-w-28 desk:max-w-[250px]">
+                <Cavidade foto={fotos[i].url} descricao={lado} />
+              </div>
+              <span className="font-semibold">{lado}</span>
+              <label className={cn(botao({ tipo: "secundario" }), "min-h-11 cursor-pointer px-4 focus-within:outline-3 focus-within:outline-foco")}>
+                {fotos[i].url ? "Trocar foto" : "Juntar foto"}
+                <input type="file" accept="image/*,.heic" aria-label={`Foto: ${lado}`} className="sr-only" onChange={(e) => escolher(e.target.files, i)} />
+              </label>
+            </div>
+          ))}
+        </div>
+        <label className="flex min-h-48 flex-1 cursor-pointer flex-col items-center justify-center gap-2 rounded-botao border-2 border-dashed border-patina/60 p-6 text-center focus-within:outline-3 focus-within:outline-foco max-desk:hidden">
+          <Icone nome="foto" />
+          <span className="font-semibold">Larga aqui as fotos ou escolhe do computador</span>
+          <span className="text-[15px]">Duas fotos, frente e verso. JPG, PNG ou HEIC.</span>
+          <input type="file" accept="image/*,.heic" multiple className="sr-only" onChange={(e) => escolher(e.target.files, 0)} />
+        </label>
+      </div>
+
+      <div className="flex flex-1 flex-col">
+        <div className="flex flex-col gap-4 px-5 pt-4 pb-6 desk:grid desk:grid-cols-3 desk:content-start desk:gap-x-3.5 desk:gap-y-[18px] desk:p-8 [&>*]:min-w-0">
+          <label className={`${ETIQUETA} desk:order-4 desk:col-span-3 desk:border-t desk:border-linha desk:pt-[18px]`}>
+            Nome
+            <input name="nome" defaultValue={moeda?.nome} maxLength={200} className={campo} />
+          </label>
+          <div className="grid grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-3.5 desk:contents">
+            <label className={`${ETIQUETA} desk:order-1`}>
+              País
+              <input name="pais" defaultValue={moeda?.pais ?? ""} className={campo} />
+            </label>
+            <label className={`${ETIQUETA} desk:order-3`}>
+              Ano
+              <input name="ano" defaultValue={moeda ? ano(moeda) : ""} className={campo} />
+            </label>
+          </div>
+          <label className={`${ETIQUETA} desk:order-2`}>
+            Valor facial
+            <input name="valorFacial" defaultValue={moeda?.valorFacial ?? ""} className={campo} />
+          </label>
+          <div className="desk:order-5 desk:col-span-3">
+            <SeletorEstado inicial={moeda?.estado ?? null} />
+          </div>
+          <label className={`${ETIQUETA} desk:order-6 desk:col-span-3`}>
+            Álbum ou secção
+            <select name="album" defaultValue={moeda ? (moeda.albumId ?? "") : (albuns[0]?.id ?? "")} className={campo}>
+              {albuns.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.nome}
+                </option>
+              ))}
+              <option value="">Sem álbum</option>
+            </select>
+          </label>
+          <label className={`${ETIQUETA} desk:order-7 desk:col-span-3`}>
+            Notas
+            <textarea name="notas" rows={3} maxLength={2000} defaultValue={moeda?.notas ?? ""} className={`${campo} h-auto py-2`} />
+          </label>
+        </div>
+
+        <div className="sticky bottom-0 mt-auto flex flex-col gap-2 border-t border-linha bg-parede px-5 pt-3 pb-[calc(16px+env(safe-area-inset-bottom))] desk:static desk:border-0 desk:px-8 desk:pb-8">
+          <p role="alert" className="text-sm font-semibold text-cobre empty:hidden">
+            {erro}
+          </p>
+          <div className="flex gap-2.5">
+            <button type="submit" disabled={aGuardar} className={cn(botao(), "max-desk:flex-1")}>
+              {aGuardar ? "A guardar..." : botaoGuardar}
+            </button>
+            {"href" in voltar && (
+              <Link href={voltar.href} className={cn(botao({ tipo: "secundario" }), "max-desk:hidden")}>
+                Cancelar
+              </Link>
+            )}
+          </div>
+        </div>
+      </div>
+    </form>
+  );
+}

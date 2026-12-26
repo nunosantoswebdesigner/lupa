@@ -2,9 +2,10 @@
 
 import { AlertDialog } from "@base-ui/react/alert-dialog";
 import { Dialog } from "@base-ui/react/dialog";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useState, useTransition, type FormEvent, type ReactNode } from "react";
 
 import { contagem } from "@/lib/dados/formatar";
+import { apagarAlbum, guardarAlbum } from "@/lib/acoes/albuns";
 import type { Album } from "@/lib/dados/tipos";
 import { botao, campo } from "../botao";
 
@@ -21,26 +22,30 @@ type Props = {
   children: ReactNode;
 };
 
-/** Criar, mudar o nome e apagar. Nesta fase nada fica guardado. */
+/** Criar, mudar o nome e apagar. */
 export function EditarAlbum({ album, moedas = 0, classeBotao, etiqueta, children }: Props) {
   const [aberto, setAberto] = useState(false);
-  const [aviso, setAviso] = useState("");
+  const [aGuardar, iniciar] = useTransition();
 
-  function terminar(e?: FormEvent) {
-    e?.preventDefault();
-    setAberto(false);
-    setAviso("Nesta fase ainda não fica guardado.");
+  function guardar(ev: FormEvent<HTMLFormElement>) {
+    ev.preventDefault();
+    const dados = new FormData(ev.currentTarget);
+    iniciar(async () => {
+      await guardarAlbum(album?.id ?? null, dados);
+      setAberto(false);
+    });
+  }
+
+  function apagar(id: string) {
+    iniciar(async () => {
+      await apagarAlbum(id);
+      setAberto(false);
+    });
   }
 
   return (
     <>
-      <Dialog.Root
-        open={aberto}
-        onOpenChange={(v) => {
-          setAberto(v);
-          if (v) setAviso("");
-        }}
-      >
+      <Dialog.Root open={aberto} onOpenChange={setAberto}>
         <Dialog.Trigger aria-label={etiqueta} className={classeBotao}>
           {children}
         </Dialog.Trigger>
@@ -48,7 +53,7 @@ export function EditarAlbum({ album, moedas = 0, classeBotao, etiqueta, children
           <Dialog.Backdrop className="fixed inset-0 z-40 bg-tinta/55" />
           <Dialog.Popup className={FOLHA}>
             <Dialog.Title className="titulo text-2xl">{album ? `Editar ${album.nome}` : "Novo álbum ou secção"}</Dialog.Title>
-            <form onSubmit={terminar} className="flex flex-col gap-4">
+            <form onSubmit={guardar} className="flex flex-col gap-4">
               <label className="flex flex-col gap-1.5 text-sm font-semibold">
                 Nome
                 <input name="nome" required autoFocus defaultValue={album?.nome} placeholder="Por exemplo, Álbum 3" className={campo} />
@@ -64,7 +69,7 @@ export function EditarAlbum({ album, moedas = 0, classeBotao, etiqueta, children
                   ))}
                 </div>
               </fieldset>
-              <button type="submit" className={`${botao()} mt-1`}>
+              <button type="submit" disabled={aGuardar} className={`${botao()} mt-1`}>
                 {album ? "Guardar alterações" : "Criar"}
               </button>
               <Dialog.Close className={botao({ tipo: "secundario" })}>Cancelar</Dialog.Close>
@@ -81,7 +86,7 @@ export function EditarAlbum({ album, moedas = 0, classeBotao, etiqueta, children
                       As moedas não são apagadas.{" "}
                       {moedas > 0 && `${contagem(moedas)} ${moedas === 1 ? "fica" : "ficam"} sem álbum.`}
                     </AlertDialog.Description>
-                    <AlertDialog.Close className={botao({ tipo: "apagar" })} onClick={() => terminar()}>
+                    <AlertDialog.Close className={botao({ tipo: "apagar" })} onClick={() => apagar(album.id)}>
                       Apagar
                     </AlertDialog.Close>
                     <AlertDialog.Close className={botao({ tipo: "secundario" })}>Manter</AlertDialog.Close>
@@ -92,14 +97,6 @@ export function EditarAlbum({ album, moedas = 0, classeBotao, etiqueta, children
           </Dialog.Popup>
         </Dialog.Portal>
       </Dialog.Root>
-      <span role="status" className="sr-only">
-        {aviso}
-      </span>
-      {aviso && (
-        <span aria-hidden="true" className="fixed inset-x-4 bottom-[calc(96px+env(safe-area-inset-bottom))] z-30 rounded-botao bg-tinta px-4 py-3 text-center text-sm text-parede desk:right-6 desk:bottom-6 desk:left-auto">
-          {aviso}
-        </span>
-      )}
     </>
   );
 }
