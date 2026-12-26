@@ -8,6 +8,8 @@ import { neon } from "files-sdk/neon";
 import convert from "heic-convert";
 import sharp from "sharp";
 
+import { quadradoDa, type Caixa } from "./recorte";
+
 export const armazem = () => new Files({ adapter: neon({ bucket: "fotos" }) });
 
 const LIMITE = 15 * 1024 * 1024;
@@ -32,12 +34,19 @@ export async function paraLeitura(ficheiro: File) {
  * Guarda a foto (até 2400 px) e a versão quadrada dos tabuleiros.
  * O sharp não copia os metadados, por isso a localização fica de fora.
  */
-export async function guardarFoto(utilizadorId: string, moedaId: string, lado: "frente" | "verso", ficheiro: File) {
+export async function guardarFoto(utilizadorId: string, moedaId: string, lado: "frente" | "verso", ficheiro: File, caixa?: Caixa) {
   const imagem = await abrir(ficheiro);
+  // A original fica inteira; só a versão dos tabuleiros é recortada à volta da moeda.
+  let recorte = imagem.clone();
+  if (caixa) {
+    // As medidas têm de ser as da foto já rodada.
+    const { data, info } = await imagem.clone().toBuffer({ resolveWithObject: true });
+    recorte = sharp(data).extract(quadradoDa(caixa, info.width, info.height));
+  }
   const [original, quadrada] = await Promise.all([
     imagem.clone().resize(2400, 2400, { fit: "inside", withoutEnlargement: true }).jpeg({ quality: 90 }).toBuffer(),
-    // Recorte ao centro: a moeda é fotografada dentro do círculo.
-    imagem.clone().resize(1200, 1200, { fit: "cover" }).jpeg({ quality: 85 }).toBuffer(),
+    // Sem caixa, recorta ao centro: a moeda é fotografada dentro do círculo.
+    recorte.resize(1200, 1200, { fit: "cover", withoutEnlargement: Boolean(caixa) }).jpeg({ quality: 85 }).toBuffer(),
   ]);
 
   const base = `${utilizadorId}/${moedaId}/${lado}-${randomUUID()}`;

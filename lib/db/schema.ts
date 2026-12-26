@@ -29,6 +29,8 @@ export const album = pgTable(
       .notNull()
       .references(() => utilizador.id),
     nome: text("nome").notNull(),
+    pais: text("pais"),
+    numero: integer("numero"),
     tipo: tipoAlbum("tipo").notNull().default("album"),
     ordem: integer("ordem").notNull(),
   },

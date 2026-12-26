@@ -4,9 +4,16 @@ import { useState } from "react";
 
 import { SEM_FOTO } from "@/lib/dados/formatar";
 
-import { prepararFoto } from "./preparar";
+import { caixaValida, type Caixa } from "@/lib/recorte";
+import { prepararFoto, recortarFoto } from "./preparar";
 
-export type Foto = { ficheiro: File | null; url: string | null };
+export type Foto = {
+  ficheiro: File | null;
+  url: string | null;
+  /** Onde está a moeda, e a pré-visualização já recortada. */
+  caixa?: Caixa;
+  recorte?: string;
+};
 
 /** As duas fotos de um formulário: a que já existe ou a que se acabou de escolher. */
 export function useFotos(frente: string | null = null, verso: string | null = null) {
@@ -29,5 +36,14 @@ export function useFotos(frente: string | null = null, verso: string | null = nu
     );
   }
 
-  return { fotos, escolher };
+  /** Só se aplica se a foto ainda for a que foi lida. */
+  async function recortar(lido: File, caixa: unknown) {
+    if (!caixaValida(caixa)) return;
+    const recorte = await recortarFoto(lido, caixa);
+    if (recorte) setFotos((atuais) => atuais.map((f) => (f.ficheiro === lido ? { ...f, caixa, recorte } : f)));
+  }
+
+  const semRecorte = () => setFotos((atuais) => atuais.map(({ ficheiro, url }) => ({ ficheiro, url })));
+
+  return { fotos, escolher, recortar, semRecorte };
 }

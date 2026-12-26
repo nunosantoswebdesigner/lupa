@@ -8,6 +8,7 @@ import { Separadores } from "@/components/lupa/opcoes/Separadores";
 import { PaginaAlbum } from "@/components/lupa/PaginaAlbum";
 import { Topo } from "@/components/lupa/Topo";
 import { obterAlbuns, obterMoedas } from "@/lib/dados";
+import { paises } from "@/lib/dados/albuns";
 import { um, type Parametros } from "@/lib/dados/filtros";
 import { contagem, frenteDe } from "@/lib/dados/formatar";
 import { porEntrada } from "@/lib/dados/posicao";
@@ -31,6 +32,7 @@ export default async function Albuns({ searchParams }: { searchParams: Promise<P
   // Abre na última página, onde entram as moedas novas.
   const pedida = Number.parseInt(um(parametros.pagina), 10);
   const pagina = Number.isNaN(pedida) ? total : Math.max(1, Math.min(total, pedida));
+  const sugestoes = paises(albuns);
   const semAlbum = moedas.filter((m) => !m.albumId).length;
 
   const endereco = (album: string, p?: number) => `/opcoes/albuns?album=${album}${p ? `&pagina=${p}` : ""}`;
@@ -56,7 +58,7 @@ export default async function Albuns({ searchParams }: { searchParams: Promise<P
         titulo="Álbuns"
         voltar="/opcoes"
         acao={
-          <EditarAlbum etiqueta="Adicionar álbum" classeBotao="flex size-11 items-center justify-center rounded-full">
+          <EditarAlbum paises={sugestoes} etiqueta="Adicionar álbum" classeBotao="flex size-11 items-center justify-center rounded-full">
             <Icone nome="adicionar" />
           </EditarAlbum>
         }
@@ -78,7 +80,7 @@ export default async function Albuns({ searchParams }: { searchParams: Promise<P
                     </span>
                   </Link>
                   {ativo && (
-                    <EditarAlbum key={a.id} album={a} moedas={n} etiqueta={`Editar ${a.nome}`} classeBotao="flex size-11 flex-none items-center justify-center rounded-full">
+                    <EditarAlbum paises={sugestoes} key={a.id} album={a} moedas={n} etiqueta={`Editar ${a.nome}`} classeBotao="flex size-11 flex-none items-center justify-center rounded-full">
                       <Icone nome="editar" tamanho={20} />
                     </EditarAlbum>
                   )}
@@ -92,7 +94,7 @@ export default async function Albuns({ searchParams }: { searchParams: Promise<P
             </Link>
           )}
           <div className="pt-3 max-desk:hidden">
-            <EditarAlbum classeBotao={botao({ tipo: "secundario" })}>
+            <EditarAlbum paises={sugestoes} classeBotao={botao({ tipo: "secundario" })}>
               <Icone nome="adicionar" tamanho={20} />
               Adicionar álbum
             </EditarAlbum>

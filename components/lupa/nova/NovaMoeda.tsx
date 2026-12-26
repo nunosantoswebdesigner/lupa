@@ -30,7 +30,7 @@ export function NovaMoeda(props: Props) {
 
 /** Fotografar, ler com a IA, confirmar a ficha e guardar. */
 function Passos({ albuns, moedas, outra }: Props & { outra: () => void }) {
-  const { fotos, escolher } = useFotos();
+  const { fotos, escolher, recortar, semRecorte } = useFotos();
   const [capturado, setCapturado] = useState(false);
   const [guardada, setGuardada] = useState<Guardada | null>(null);
 
@@ -45,13 +45,18 @@ function Passos({ albuns, moedas, outra }: Props & { outra: () => void }) {
   function ler() {
     const dados = new FormData();
     fotos.forEach((f, i) => f.ficheiro && dados.set(i === 0 ? "frente" : "verso", f.ficheiro));
+    // Pela ordem em que seguem para a IA.
+    const lidos = fotos.flatMap((f) => (f.ficheiro ? [f.ficheiro] : []));
     const este = ++pedido.current;
     setErroLeitura("");
     iniciar(async () => {
       const r = await lerMoeda(dados);
       if (este !== pedido.current) return;
       if (r.erro !== undefined) setErroLeitura(r.erro);
-      else setLeitura(r.leitura);
+      else {
+        setLeitura(r.leitura);
+        await Promise.all(lidos.map((f, i) => recortar(f, r.leitura.caixas?.[i])));
+      }
     });
   }
 
@@ -162,9 +167,16 @@ function Passos({ albuns, moedas, outra }: Props & { outra: () => void }) {
           aviso={aviso}
           accaoFotos={
             fotos.some((f) => f.ficheiro) && (
-              <button type="button" onClick={ler} disabled={aLer} className={cn(botao({ tipo: "secundario" }), "self-center")}>
-                {aLer ? "A ler a moeda..." : "Ler as fotos"}
-              </button>
+              <div className="flex flex-wrap justify-center gap-2.5">
+                <button type="button" onClick={ler} disabled={aLer} className={botao({ tipo: "secundario" })}>
+                  {aLer ? "A ler a moeda..." : "Ler as fotos"}
+                </button>
+                {fotos.some((f) => f.recorte) && (
+                  <button type="button" onClick={semRecorte} className={botao({ tipo: "secundario" })}>
+                    Sem recorte
+                  </button>
+                )}
+              </div>
             )
           }
           aoMudar={(d) => setCampos({ pais: String(d.get("pais") ?? ""), valor: String(d.get("valorFacial") ?? ""), ano: String(d.get("ano") ?? "") })}

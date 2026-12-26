@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 
 import { ano } from "@/lib/dados/formatar";
+import { destino, paises, POR_ALBUM } from "@/lib/dados/albuns";
 import type { Album, Moeda } from "@/lib/dados/tipos";
 import { CAMPOS_LIDOS, type CampoLido, type Leitura } from "@/lib/ia/tipos";
 import { cn } from "@/lib/utils";
@@ -39,6 +40,9 @@ export function FormMoeda({ titulo, moeda, albuns, fotos, escolher, voltar, bota
   const [erro, setErro] = useState("");
   const [aGuardar, iniciar] = useTransition();
   const form = useRef<HTMLFormElement>(null);
+  const [pais, setPais] = useState(moeda?.pais ?? "");
+  const [album, setAlbum] = useState(moeda?.albumId ?? "auto");
+  const onde = album === "auto" && pais.trim() ? destino(albuns, pais) : null;
 
   useEffect(() => {
     if (!leitura || !form.current) return;
@@ -46,7 +50,9 @@ export function FormMoeda({ titulo, moeda, albuns, fotos, escolher, voltar, bota
       const el = form.current.elements.namedItem(nome) as HTMLInputElement;
       if (!el.value) el.value = leitura[nome].valor;
     }
-    aoMudar?.(new FormData(form.current));
+    const dados = new FormData(form.current);
+    setPais(String(dados.get("pais") ?? ""));
+    aoMudar?.(dados);
     // Só quando chega uma leitura nova.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [leitura]);
@@ -62,7 +68,11 @@ export function FormMoeda({ titulo, moeda, albuns, fotos, escolher, voltar, bota
   function submeter(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const dados = new FormData(e.currentTarget);
-    fotos.forEach((f, i) => f.ficheiro && dados.set(LADOS[i].toLowerCase(), f.ficheiro));
+    fotos.forEach((f, i) => {
+      const lado = LADOS[i].toLowerCase();
+      if (f.ficheiro) dados.set(lado, f.ficheiro);
+      if (f.caixa) dados.set(`caixa-${lado}`, JSON.stringify(f.caixa));
+    });
     setErro("");
     iniciar(async () => {
       const r = await guardar(dados);
@@ -77,7 +87,11 @@ export function FormMoeda({ titulo, moeda, albuns, fotos, escolher, voltar, bota
     <form
       ref={form}
       onSubmit={submeter}
-      onInput={(e) => aoMudar?.(new FormData(e.currentTarget))}
+      onInput={(e) => {
+        const dados = new FormData(e.currentTarget);
+        setPais(String(dados.get("pais") ?? ""));
+        aoMudar?.(dados);
+      }}
       className="flex flex-col bg-parede max-desk:fixed max-desk:inset-0 max-desk:z-30 max-desk:overflow-y-auto desk:min-h-dvh min-[1100px]:grid min-[1100px]:grid-cols-2"
     >
       <header className="flex items-center gap-2 px-3 pt-[calc(16px+env(safe-area-inset-top))] pb-3 desk:hidden">
@@ -106,7 +120,7 @@ export function FormMoeda({ titulo, moeda, albuns, fotos, escolher, voltar, bota
           {LADOS.map((lado, i) => (
             <div key={lado} className="flex flex-col items-center gap-2 desk:gap-3">
               <div className="w-full max-w-28 desk:max-w-[250px]">
-                <Cavidade foto={fotos[i].url} descricao={lado} />
+                <Cavidade foto={fotos[i].recorte ?? fotos[i].url} descricao={lado} />
               </div>
               <span className="font-semibold">{lado}</span>
               <label className={cn(botao({ tipo: "secundario" }), "min-h-11 cursor-pointer px-4 focus-within:outline-3 focus-within:outline-foco")}>
@@ -136,7 +150,12 @@ export function FormMoeda({ titulo, moeda, albuns, fotos, escolher, voltar, bota
           <div className="grid grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-3.5 desk:contents">
             <label className={`${ETIQUETA} desk:order-1`}>
               País
-              <input name="pais" defaultValue={moeda?.pais ?? ""} className={campo} />
+              <input name="pais" list="paises" defaultValue={moeda?.pais ?? ""} className={campo} />
+              <datalist id="paises">
+                {paises(albuns).map((p) => (
+                  <option key={p} value={p} />
+                ))}
+              </datalist>
               {nota("pais")}
             </label>
             <label className={`${ETIQUETA} desk:order-3`}>
@@ -155,14 +174,21 @@ export function FormMoeda({ titulo, moeda, albuns, fotos, escolher, voltar, bota
           </div>
           <label className={`${ETIQUETA} desk:order-6 desk:col-span-3`}>
             Álbum
-            <select name="album" defaultValue={moeda ? (moeda.albumId ?? "") : (albuns[0]?.id ?? "")} className={campo}>
+            <select name="album" value={album} onChange={(e) => setAlbum(e.target.value)} className={campo}>
+              <option value="auto">Automático, pelo país</option>
               {albuns.map((a) => (
-                <option key={a.id} value={a.id}>
+                <option key={a.id} value={a.id} disabled={a.moedas >= POR_ALBUM && a.id !== moeda?.albumId}>
                   {a.nome}
+                  {a.moedas >= POR_ALBUM && " (cheio)"}
                 </option>
               ))}
               <option value="">Sem álbum</option>
             </select>
+            {album === "auto" && (
+              <span className="text-sm font-normal text-texto-2">
+                {!onde ? "Escreve o país. Sem país, fica sem álbum." : onde.album ? `Vai para ${onde.album.nome}.` : `Vai criar o álbum ${pais.trim()} ${onde.numero}.`}
+              </span>
+            )}
           </label>
           <label className={`${ETIQUETA} desk:order-7 desk:col-span-3`}>
             Notas

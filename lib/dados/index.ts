@@ -4,7 +4,7 @@
  */
 import "server-only";
 
-import { asc, desc, eq } from "drizzle-orm";
+import { asc, count, desc, eq } from "drizzle-orm";
 import { cache } from "react";
 
 import { exigirUtilizador } from "../auth/sessao";
@@ -42,8 +42,10 @@ export const obterMoedas = cache(async (): Promise<Moeda[]> => {
 export const obterAlbuns = cache(async (): Promise<Album[]> => {
   const { id } = await exigirUtilizador();
   return db
-    .select({ id: album.id, nome: album.nome, ordem: album.ordem })
+    .select({ id: album.id, nome: album.nome, pais: album.pais, numero: album.numero, ordem: album.ordem, moedas: count(moeda.id) })
     .from(album)
+    .leftJoin(moeda, eq(moeda.albumId, album.id))
     .where(eq(album.utilizadorId, id))
-    .orderBy(asc(album.ordem), asc(album.id));
+    .groupBy(album.id)
+    .orderBy(asc(album.pais), asc(album.numero), asc(album.ordem), asc(album.id));
 });

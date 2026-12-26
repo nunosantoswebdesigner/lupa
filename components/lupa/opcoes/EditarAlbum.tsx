@@ -2,10 +2,11 @@
 
 import { AlertDialog } from "@base-ui/react/alert-dialog";
 import { Dialog } from "@base-ui/react/dialog";
-import { useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { useId, useState, useTransition, type FormEvent, type ReactNode } from "react";
 
 import { contagem } from "@/lib/dados/formatar";
 import { apagarAlbum, guardarAlbum } from "@/lib/acoes/albuns";
+import { POR_ALBUM } from "@/lib/dados/albuns";
 import type { Album } from "@/lib/dados/tipos";
 import { botao, campo } from "../botao";
 
@@ -17,22 +18,28 @@ type Props = {
   /** Sem álbum, serve para criar um novo. */
   album?: Album;
   moedas?: number;
+  /** Países já usados, para sugerir. */
+  paises: string[];
   classeBotao: string;
   etiqueta?: string;
   children: ReactNode;
 };
 
 /** Criar, mudar o nome e apagar. */
-export function EditarAlbum({ album, moedas = 0, classeBotao, etiqueta, children }: Props) {
+export function EditarAlbum({ album, moedas = 0, paises, classeBotao, etiqueta, children }: Props) {
   const [aberto, setAberto] = useState(false);
   const [aGuardar, iniciar] = useTransition();
+  const [erro, setErro] = useState("");
+  const lista = useId();
 
   function guardar(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
     const dados = new FormData(ev.currentTarget);
+    setErro("");
     iniciar(async () => {
-      await guardarAlbum(album?.id ?? null, dados);
-      setAberto(false);
+      const r = await guardarAlbum(album?.id ?? null, dados);
+      if (r?.erro) setErro(r.erro);
+      else setAberto(false);
     });
   }
 
@@ -45,7 +52,13 @@ export function EditarAlbum({ album, moedas = 0, classeBotao, etiqueta, children
 
   return (
     <>
-      <Dialog.Root open={aberto} onOpenChange={setAberto}>
+      <Dialog.Root
+        open={aberto}
+        onOpenChange={(v) => {
+          setAberto(v);
+          setErro("");
+        }}
+      >
         <Dialog.Trigger aria-label={etiqueta} className={classeBotao}>
           {children}
         </Dialog.Trigger>
@@ -54,10 +67,25 @@ export function EditarAlbum({ album, moedas = 0, classeBotao, etiqueta, children
           <Dialog.Popup className={FOLHA}>
             <Dialog.Title className="titulo text-2xl">{album ? `Editar ${album.nome}` : "Novo álbum"}</Dialog.Title>
             <form onSubmit={guardar} className="flex flex-col gap-4">
-              <label className="flex flex-col gap-1.5 text-sm font-semibold">
-                Nome
-                <input name="nome" required autoFocus defaultValue={album?.nome} placeholder="Por exemplo, Portugal 1" className={campo} />
-              </label>
+              <div className="grid grid-cols-[minmax(0,1fr)_110px] gap-3">
+                <label className="flex flex-col gap-1.5 text-sm font-semibold">
+                  País
+                  <input name="pais" required autoFocus list={lista} defaultValue={album?.pais ?? ""} placeholder="Portugal" className={campo} />
+                </label>
+                <label className="flex flex-col gap-1.5 text-sm font-semibold">
+                  Número
+                  <input name="numero" type="number" min={1} inputMode="numeric" defaultValue={album?.numero ?? ""} placeholder="Auto" className={campo} />
+                </label>
+              </div>
+              <datalist id={lista}>
+                {paises.map((p) => (
+                  <option key={p} value={p} />
+                ))}
+              </datalist>
+              <p className="text-sm text-texto-2">Sem número, fica o seguinte desse país. Cada álbum leva {POR_ALBUM} moedas.</p>
+              <p role="alert" className="text-sm font-semibold text-cobre empty:hidden">
+                {erro}
+              </p>
               <button type="submit" disabled={aGuardar} className={`${botao()} mt-1`}>
                 {album ? "Guardar alterações" : "Criar"}
               </button>

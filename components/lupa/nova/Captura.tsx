@@ -70,7 +70,7 @@ export function Captura({ fotos, escolher, seguir }: Props) {
             ? "Frente e verso prontos"
             : estado === "sem-camara"
               ? "Não consegui abrir a câmara. Usa o botão para fotografar."
-              : `Centra ${lado === 0 ? "a frente" : "o verso"} da moeda no círculo`}
+              : `Centra ${lado === 0 ? "a frente" : "o verso"} no círculo, a um palmo de distância`}
         </p>
       </div>
 
