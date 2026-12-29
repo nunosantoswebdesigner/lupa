@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import { lerMoeda } from "@/lib/acoes/leitura";
 import { criarMoeda } from "@/lib/acoes/moedas";
 import type { Album, Moeda } from "@/lib/dados/tipos";
 import { frenteDe, rotulo } from "@/lib/dados/formatar";
 import { posicaoNoAlbum } from "@/lib/dados/posicao";
 import type { Leitura } from "@/lib/ia/tipos";
+import { Rodinha } from "../Rodinha";
 import { lugaresDaPagina } from "@/lib/paginacao-album";
 import { cn } from "@/lib/utils";
 import { botao } from "../botao";
@@ -37,32 +37,39 @@ function Passos({ albuns, moedas, outra }: Props & { outra: () => void }) {
   const [leitura, setLeitura] = useState<Leitura | null>(null);
   const [erroLeitura, setErroLeitura] = useState("");
   const [campos, setCampos] = useState({ pais: "", valor: "", ano: "" });
-  const [aLer, iniciar] = useTransition();
-  const [espera, setEspera] = useState(true);
-  // Quem escolhe preencher à mão deixa de esperar pela leitura em curso.
-  const pedido = useRef(0);
+  const [aLer, setALer] = useState(false);
+  const pedido = useRef<AbortController>(null);
+  useEffect(() => () => pedido.current?.abort(), []);
 
-  function ler() {
+  async function ler() {
     const dados = new FormData();
     fotos.forEach((f, i) => f.ficheiro && dados.set(i === 0 ? "frente" : "verso", f.ficheiro));
     // Pela ordem em que seguem para a IA.
     const lidos = fotos.flatMap((f) => (f.ficheiro ? [f.ficheiro] : []));
-    const este = ++pedido.current;
+    pedido.current?.abort();
+    const este = (pedido.current = new AbortController());
     setErroLeitura("");
-    iniciar(async () => {
-      const r = await lerMoeda(dados);
-      if (este !== pedido.current) return;
-      if (r.erro !== undefined) setErroLeitura(r.erro);
-      else {
-        setLeitura(r.leitura);
-        await Promise.all(lidos.map((f, i) => recortar(f, r.leitura.caixas?.[i])));
-      }
-    });
+    setALer(true);
+    try {
+      const resposta = await fetch("/api/ler", { method: "POST", body: dados, signal: este.signal });
+      const r = (await resposta.json()) as { leitura?: Leitura; erro?: string };
+      if (!r.leitura) throw new Error(r.erro);
+      setLeitura(r.leitura);
+      await Promise.all(lidos.map((f, i) => recortar(f, r.leitura!.caixas?.[i])));
+    } catch (erro) {
+      if (este.signal.aborted) return;
+      setErroLeitura(erro instanceof Error && erro.message ? erro.message : "Não foi possível ler as fotos. Preenche à mão ou tenta outra vez.");
+    }
+    if (pedido.current === este) setALer(false);
+  }
+
+  function cancelarLeitura() {
+    pedido.current?.abort();
+    setALer(false);
   }
 
   function seguir() {
     setCapturado(true);
-    setEspera(true);
     if (fotos.some((f) => f.ficheiro)) ler();
   }
 
@@ -137,18 +144,12 @@ function Passos({ albuns, moedas, outra }: Props & { outra: () => void }) {
           <Captura fotos={fotos} escolher={escolher} seguir={seguir} />
         </div>
       )}
-      {capturado && aLer && espera && (
-        <div className="fixed inset-0 z-40 flex flex-col bg-parede desk:hidden">
+      {aLer && (
+        // Tapa tudo, incluindo o menu: enquanto a IA lê, só se pode esperar ou desistir.
+        <div className="fixed inset-0 z-50 flex flex-col bg-feltro">
           <ALer foto={fotos[0].url} />
-          <div className="px-5 pt-3 pb-[calc(16px+env(safe-area-inset-bottom))]">
-            <button
-              type="button"
-              onClick={() => {
-                pedido.current++;
-                setEspera(false);
-              }}
-              className={cn(botao({ tipo: "secundario" }), "w-full")}
-            >
+          <div className="flex justify-center bg-parede px-5 pt-3 pb-[calc(16px+env(safe-area-inset-bottom))]">
+            <button type="button" onClick={cancelarLeitura} className={cn(botao({ tipo: "secundario" }), "w-full max-w-xs")}>
               Preencher à mão
             </button>
           </div>
@@ -169,6 +170,7 @@ function Passos({ albuns, moedas, outra }: Props & { outra: () => void }) {
             fotos.some((f) => f.ficheiro) && (
               <div className="flex flex-wrap justify-center gap-2.5">
                 <button type="button" onClick={ler} disabled={aLer} className={botao({ tipo: "secundario" })}>
+                  {aLer && <Rodinha />}
                   {aLer ? "A ler a moeda..." : "Ler as fotos"}
                 </button>
                 {fotos.some((f) => f.recorte) && (

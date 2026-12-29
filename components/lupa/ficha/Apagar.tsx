@@ -4,6 +4,7 @@ import { AlertDialog } from "@base-ui/react/alert-dialog";
 
 import { cn } from "@/lib/utils";
 import { botao } from "../botao";
+import { BotaoSubmeter } from "../BotaoSubmeter";
 import { Icone } from "../Icone";
 
 type Props = { titulo: string; aviso: string; acao: () => Promise<void> };
@@ -25,9 +26,7 @@ export function Apagar({ titulo, aviso, acao }: Props) {
           <AlertDialog.Title className="titulo text-2xl">{titulo}</AlertDialog.Title>
           <AlertDialog.Description className="text-texto-2">{aviso}</AlertDialog.Description>
           <form action={acao} className="mt-2 flex flex-col gap-3">
-            <button type="submit" className={botao({ tipo: "apagar" })}>
-              Apagar moeda
-            </button>
+            <BotaoSubmeter className={botao({ tipo: "apagar" })}>Apagar moeda</BotaoSubmeter>
             <AlertDialog.Close className={cn(botao({ tipo: "secundario" }))}>Manter moeda</AlertDialog.Close>
           </form>
         </AlertDialog.Popup>

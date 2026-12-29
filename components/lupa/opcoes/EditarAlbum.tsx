@@ -9,6 +9,7 @@ import { apagarAlbum, guardarAlbum } from "@/lib/acoes/albuns";
 import { POR_ALBUM } from "@/lib/dados/albuns";
 import type { Album } from "@/lib/dados/tipos";
 import { botao, campo } from "../botao";
+import { Rodinha } from "../Rodinha";
 
 /** Folha em baixo no telemóvel, janela ao centro no desktop. */
 const FOLHA =
@@ -87,6 +88,7 @@ export function EditarAlbum({ album, moedas = 0, paises, classeBotao, etiqueta, 
                 {erro}
               </p>
               <button type="submit" disabled={aGuardar} className={`${botao()} mt-1`}>
+                {aGuardar && <Rodinha />}
                 {album ? "Guardar alterações" : "Criar"}
               </button>
               <Dialog.Close className={botao({ tipo: "secundario" })}>Cancelar</Dialog.Close>
@@ -94,7 +96,10 @@ export function EditarAlbum({ album, moedas = 0, paises, classeBotao, etiqueta, 
 
             {album && (
               <AlertDialog.Root>
-                <AlertDialog.Trigger className="min-h-11 font-semibold text-cobre underline">Apagar álbum</AlertDialog.Trigger>
+                <AlertDialog.Trigger disabled={aGuardar} className="flex min-h-11 items-center justify-center gap-2 font-semibold text-cobre underline disabled:opacity-50">
+                  {aGuardar && <Rodinha />}
+                  Apagar álbum
+                </AlertDialog.Trigger>
                 <AlertDialog.Portal>
                   <AlertDialog.Backdrop className="fixed inset-0 z-50 bg-tinta/55" />
                   <AlertDialog.Popup className={FOLHA}>

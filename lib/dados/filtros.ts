@@ -1,5 +1,6 @@
 /** Filtros da coleção, guardados no endereço. */
 import { ano } from "./formatar";
+import { porEntrada } from "./posicao";
 import type { Moeda } from "./tipos";
 
 export type Parametros = Record<string, string | string[] | undefined>;
@@ -41,6 +42,8 @@ export function filtrar(moedas: Moeda[], p: Parametros) {
   });
 
   const ordem = um(p.ordem);
+  // Com um álbum escolhido, a ordem é a das casas do álbum verdadeiro.
+  if (!ordem && albuns.length === 1 && albuns[0] !== "sem") return lista.sort(porEntrada);
   return lista.sort((a, b) => {
     if (ordem === "ano") return (a.anoInicio ?? Infinity) - (b.anoInicio ?? Infinity);
     if (ordem === "ano-desc") return (b.anoInicio ?? -Infinity) - (a.anoInicio ?? -Infinity);

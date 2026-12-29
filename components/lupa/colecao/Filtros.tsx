@@ -6,6 +6,7 @@ import { useState, type FormEvent } from "react";
 import { ORDENS } from "@/lib/dados/filtros";
 import { ESTADOS, NOME_ESTADO, type Album } from "@/lib/dados/tipos";
 import { botao, campo } from "../botao";
+import { Bandeira } from "../Bandeira";
 import { Icone } from "../Icone";
 import { useParametros } from "./useParametros";
 
@@ -79,24 +80,25 @@ export function Filtros({ albuns }: { albuns: Album[] }) {
               </fieldset>
 
               <fieldset>
-                <legend className="mb-2 font-semibold">Estado de conservação</legend>
+                <legend className="mb-2 font-semibold">Onde está</legend>
                 <div className="flex flex-wrap gap-2">
-                  {ESTADOS.map((estado) => (
-                    <label key={estado} className={OPCAO}>
-                      <input type="checkbox" name="estado" value={estado} defaultChecked={atuais.getAll("estado").includes(estado)} className={CAIXA} />
-                      {NOME_ESTADO[estado]}
+                  {[...albuns, { id: "sem", nome: "Sem álbum", pais: null }].map((a) => (
+                    <label key={a.id} className={OPCAO}>
+                      <input type="checkbox" name="album" value={a.id} defaultChecked={atuais.getAll("album").includes(a.id)} className={CAIXA} />
+                      <Bandeira pais={a.pais} />
+                      {a.nome}
                     </label>
                   ))}
                 </div>
               </fieldset>
 
               <fieldset>
-                <legend className="mb-2 font-semibold">Onde está</legend>
+                <legend className="mb-2 font-semibold">Estado de conservação</legend>
                 <div className="flex flex-wrap gap-2">
-                  {[...albuns, { id: "sem", nome: "Sem álbum" }].map((a) => (
-                    <label key={a.id} className={OPCAO}>
-                      <input type="checkbox" name="album" value={a.id} defaultChecked={atuais.getAll("album").includes(a.id)} className={CAIXA} />
-                      {a.nome}
+                  {ESTADOS.map((estado) => (
+                    <label key={estado} className={OPCAO}>
+                      <input type="checkbox" name="estado" value={estado} defaultChecked={atuais.getAll("estado").includes(estado)} className={CAIXA} />
+                      {NOME_ESTADO[estado]}
                     </label>
                   ))}
                 </div>

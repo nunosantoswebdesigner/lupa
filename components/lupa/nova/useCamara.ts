@@ -2,10 +2,21 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Câmara traseira dentro da app. Só no telemóvel; fecha ao sair do ecrã. */
+/** Capacidades que os tipos do TypeScript ainda não declaram. */
+type Capacidades = MediaTrackCapabilities & { zoom?: { min: number; max: number }; torch?: boolean; focusMode?: string[] };
+type Ajuste = { zoom?: number; torch?: boolean; focusMode?: string };
+
+const aplicar = (faixa: MediaStreamTrack, ajuste: Ajuste) =>
+  faixa.applyConstraints({ advanced: [ajuste as MediaTrackConstraintSet] }).catch(() => {});
+
+/** Câmara traseira dentro da app, afinada para fotografar moedas de perto. Fecha ao sair do ecrã. */
 export function useCamara() {
   const video = useRef<HTMLVideoElement>(null);
+  const faixa = useRef<MediaStreamTrack>(null);
   const [estado, setEstado] = useState<"a-abrir" | "pronta" | "sem-camara">("a-abrir");
+  // Ficam a null quando o telemóvel não os deixa controlar.
+  const [zoom, setZoom] = useState<number | null>(null);
+  const [luz, setLuz] = useState<boolean | null>(null);
 
   useEffect(() => {
     // No computador este ecrã está escondido: não se liga a webcam.
@@ -15,12 +26,23 @@ export function useCamara() {
     (async () => {
       try {
         fluxo = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1920 } },
+          // Pede a maior resolução; o telemóvel dá a que tiver.
+          video: { facingMode: { ideal: "environment" }, width: { ideal: 3840 }, height: { ideal: 2160 } },
           audio: false,
         });
         if (saiu) return fluxo.getTracks().forEach((t) => t.stop());
         video.current!.srcObject = fluxo;
         await video.current!.play();
+        const atual = fluxo.getVideoTracks()[0];
+        faixa.current = atual;
+        const pode: Capacidades = atual.getCapabilities?.() ?? {};
+        if (pode.focusMode?.includes("continuous")) await aplicar(atual, { focusMode: "continuous" });
+        // Com 2x fotografa-se de mais longe, onde o telemóvel consegue focar.
+        if (pode.zoom && pode.zoom.max >= 2) {
+          await aplicar(atual, { zoom: 2 });
+          setZoom(2);
+        }
+        if (pode.torch) setLuz(false);
         setEstado("pronta");
       } catch {
         if (!saiu) setEstado("sem-camara");
@@ -31,6 +53,17 @@ export function useCamara() {
       fluxo?.getTracks().forEach((t) => t.stop());
     };
   }, []);
+
+  function trocarZoom() {
+    const novo = zoom === 2 ? 1 : 2;
+    if (faixa.current) aplicar(faixa.current, { zoom: novo });
+    setZoom(novo);
+  }
+
+  function trocarLuz() {
+    if (faixa.current) aplicar(faixa.current, { torch: !luz });
+    setLuz(!luz);
+  }
 
   /** O quadrado ao centro da imagem, que é o que se vê dentro do círculo. */
   async function fotografar(): Promise<File | null> {
@@ -44,5 +77,5 @@ export function useCamara() {
     return blob && new File([blob], "foto.jpg", { type: "image/jpeg" });
   }
 
-  return { video, estado, fotografar };
+  return { video, estado, fotografar, zoom, trocarZoom, luz, trocarLuz };
 }

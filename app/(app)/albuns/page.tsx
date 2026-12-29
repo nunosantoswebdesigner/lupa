@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { Bandeira } from "@/components/lupa/Bandeira";
 import { botao } from "@/components/lupa/botao";
 import { Icone } from "@/components/lupa/Icone";
 import { EditarAlbum } from "@/components/lupa/opcoes/EditarAlbum";
-import { Separadores } from "@/components/lupa/opcoes/Separadores";
 import { PaginaAlbum } from "@/components/lupa/PaginaAlbum";
-import { Topo } from "@/components/lupa/Topo";
 import { obterAlbuns, obterMoedas } from "@/lib/dados";
 import { paises } from "@/lib/dados/albuns";
 import { um, type Parametros } from "@/lib/dados/filtros";
@@ -35,7 +34,7 @@ export default async function Albuns({ searchParams }: { searchParams: Promise<P
   const sugestoes = paises(albuns);
   const semAlbum = moedas.filter((m) => !m.albumId).length;
 
-  const endereco = (album: string, p?: number) => `/opcoes/albuns?album=${album}${p ? `&pagina=${p}` : ""}`;
+  const endereco = (album: string, p?: number) => `/albuns?album=${album}${p ? `&pagina=${p}` : ""}`;
 
   // No desktop vê-se o álbum aberto: duas páginas.
   const esquerda = pagina % 2 === 0 ? pagina - 1 : pagina;
@@ -54,16 +53,18 @@ export default async function Albuns({ searchParams }: { searchParams: Promise<P
 
   return (
     <>
-      <Topo
-        titulo="Álbuns"
-        voltar="/opcoes"
-        acao={
-          <EditarAlbum paises={sugestoes} etiqueta="Adicionar álbum" classeBotao="flex size-11 items-center justify-center rounded-full">
-            <Icone nome="adicionar" />
+      <header className="flex items-center justify-between gap-3 px-5 pt-5 pb-3 desk:border-b desk:border-linha desk:px-9 desk:pt-[26px] desk:pb-[18px]">
+        <h1 className="titulo text-[32px] desk:text-[38px]">Álbuns</h1>
+        <EditarAlbum paises={sugestoes} etiqueta="Adicionar álbum" classeBotao="flex size-11 items-center justify-center rounded-full desk:hidden">
+          <Icone nome="adicionar" />
+        </EditarAlbum>
+        <div className="max-desk:hidden">
+          <EditarAlbum paises={sugestoes} classeBotao={botao()}>
+            <Icone nome="adicionar" tamanho={20} />
+            Adicionar álbum
           </EditarAlbum>
-        }
-      />
-      <Separadores ativo="albuns" />
+        </div>
+      </header>
 
       <div className="flex flex-1 flex-col min-[1100px]:grid min-[1100px]:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
         <div className="flex flex-col gap-1.5 px-5 pb-4 desk:px-9 desk:py-6">
@@ -74,7 +75,10 @@ export default async function Albuns({ searchParams }: { searchParams: Promise<P
               return (
                 <li key={a.id} className={cn("flex items-center rounded-botao", ativo && "bg-feltro")}>
                   <Link href={endereco(a.id)} scroll={false} aria-current={ativo ? "true" : undefined} className="flex min-h-13 min-w-0 flex-1 items-center justify-between gap-3 px-3.5">
-                    <span className="truncate font-semibold">{a.nome}</span>
+                    <span className="flex min-w-0 items-center gap-2.5 font-semibold">
+                      <Bandeira pais={a.pais} />
+                      <span className="truncate">{a.nome}</span>
+                    </span>
                     <span className="flex-none text-sm">
                       {contagem(n)}, {totalPaginas(n)} {totalPaginas(n) === 1 ? "página" : "páginas"}
                     </span>
@@ -93,12 +97,6 @@ export default async function Albuns({ searchParams }: { searchParams: Promise<P
               {contagem(semAlbum)} ainda sem álbum
             </Link>
           )}
-          <div className="pt-3 max-desk:hidden">
-            <EditarAlbum paises={sugestoes} classeBotao={botao({ tipo: "secundario" })}>
-              <Icone nome="adicionar" tamanho={20} />
-              Adicionar álbum
-            </EditarAlbum>
-          </div>
         </div>
 
         {!escolhido && (
@@ -109,7 +107,8 @@ export default async function Albuns({ searchParams }: { searchParams: Promise<P
           <section aria-label={`Páginas de ${escolhido.nome}`} className="flex flex-1 flex-col items-center gap-3 bg-feltro px-5 py-4 desk:px-9 desk:py-6">
             <div className="flex w-full max-w-sm items-center justify-between desk:hidden">
               {seta(pagina > 1 ? pagina - 1 : null, "voltar", "Página anterior")}
-              <h2 className="titulo text-lg">
+              <h2 className="titulo flex items-center gap-2 text-lg">
+                <Bandeira pais={escolhido.pais} />
                 {escolhido.nome}, página {pagina} de {total}
               </h2>
               {seta(pagina < total ? pagina + 1 : null, "seguinte", "Página seguinte")}
@@ -118,7 +117,8 @@ export default async function Albuns({ searchParams }: { searchParams: Promise<P
 
             <div className="flex w-full max-w-[720px] items-center justify-between max-desk:hidden">
               {seta(esquerda > 1 ? esquerda - 1 : null, "voltar", "Páginas anteriores")}
-              <h2 className="titulo text-2xl">
+              <h2 className="titulo flex items-center gap-2.5 text-2xl">
+                <Bandeira pais={escolhido.pais} className="size-6" />
                 {escolhido.nome}, {direita ? `páginas ${esquerda} e ${direita}` : `página ${esquerda}`} de {total}
               </h2>
               {seta((direita ?? esquerda) < total ? (direita ?? esquerda) + 1 : null, "seguinte", "Páginas seguintes")}

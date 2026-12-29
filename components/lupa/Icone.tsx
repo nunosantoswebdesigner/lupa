@@ -16,7 +16,7 @@ const desenhos = {
   apagar: <><path d="M5 7H19M9 7V4H15V7M7 7L8 20H16L17 7"/></>,
   foto: <><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18L10 13L13 16L16 13L20 17"/></>,
   flash: <><path d="M13 3L6 13H12L11 21L18 11H12Z"/></>,
-  album: <><path d="M4 8L12 4L20 8V17L12 21L4 17ZM4 8L12 12L20 8M12 12V21"/></>,
+  album: <><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3V21"/></>,
   exportar: <><path d="M12 15V4M8 8L12 4L16 8M5 14V20H19V14"/></>,
   sair: <><path d="M14 4H5V20H14M10 12H20M17 9L20 12L17 15"/></>,
   lista: <><path d="M4 6H20M4 12H20M4 18H20"/></>,

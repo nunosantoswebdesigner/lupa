@@ -11,6 +11,7 @@ const itens: { href: string; nome: string; icone: NomeIcone }[] = [
   { href: "/", nome: "Home", icone: "home" },
   { href: "/nova", nome: "Nova", icone: "nova" },
   { href: "/colecao", nome: "Coleção", icone: "colecao" },
+  { href: "/albuns", nome: "Álbuns", icone: "album" },
   { href: "/opcoes", nome: "Opções", icone: "opcoes" },
 ];
 
@@ -29,7 +30,7 @@ export function Menu({ nome }: { nome: string }) {
         Lupa
       </Link>
 
-      <ul className="grid h-[83px] grid-cols-4 desk:flex desk:h-auto desk:flex-col desk:gap-1.5">
+      <ul className="grid h-[83px] grid-cols-5 desk:flex desk:h-auto desk:flex-col desk:gap-1.5">
         {itens.map((item) => (
           <li key={item.href}>
             <Link

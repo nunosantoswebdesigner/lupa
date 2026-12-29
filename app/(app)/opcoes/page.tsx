@@ -5,17 +5,15 @@ import { Icone, type NomeIcone } from "@/components/lupa/Icone";
 import { Exportar } from "@/components/lupa/opcoes/Exportar";
 import { Avatar, Perfil } from "@/components/lupa/opcoes/Perfil";
 import { Sair } from "@/components/lupa/opcoes/Sair";
-import { Separadores } from "@/components/lupa/opcoes/Separadores";
-import { obterAlbuns, obterMoedas, obterUtilizador } from "@/lib/dados";
+import { Cabecalho } from "@/components/lupa/opcoes/Cabecalho";
+import { obterMoedas, obterUtilizador } from "@/lib/dados";
 
 export const metadata: Metadata = { title: "Opções" };
 
 export default async function Opcoes() {
-  const [utilizador, albuns, moedas] = await Promise.all([obterUtilizador(), obterAlbuns(), obterMoedas()]);
-  const resumo = `${albuns.length} ${albuns.length === 1 ? "álbum" : "álbuns"}`;
+  const [utilizador, moedas] = await Promise.all([obterUtilizador(), obterMoedas()]);
 
   const linhas: [string, NomeIcone, string, string][] = [
-    ["/opcoes/albuns", "album", "Álbuns", resumo],
     ["/opcoes/exportar", "exportar", "Exportar coleção", "Folha de cálculo ou PDF com fotos"],
   ];
 
@@ -53,7 +51,7 @@ export default async function Opcoes() {
 
       {/* Desktop: perfil e exportar lado a lado. */}
       <div className="max-desk:hidden">
-        <Separadores ativo="perfil" />
+        <Cabecalho />
         <div className="grid gap-16 px-9 py-8 min-[1100px]:grid-cols-2">
           <section className="flex flex-col gap-5">
             <h2 className="titulo text-xl">Perfil</h2>

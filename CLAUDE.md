@@ -65,7 +65,7 @@ Primeiro **todo o layout, sem funcionalidades nem ligações por trás**. Só no
 - Fase 1 feita. Fase 2: todos os ecrãs feitos. Para rever a leitura simulada: `/nova/exemplo?passo=resultado&caso=nao-existe` (casos em `components/lupa/nova/tipos.ts`). Falta o Nuno aprovar os ecrãs novos e a revisão de acessibilidade e responsivo.
 - No perfil o email é só de leitura: o Neon Auth não deixa a pessoa mudá-lo.
 - Dados reais ligados (26/12/2026): entrada por código, `proxy.ts` protege as páginas, leituras filtradas por utilizador (`lib/dados`), ações em `lib/acoes`. Já não há dados de exemplo; moeda sem foto usa `public/sem-foto.svg` (só no código).
-- Fotos no bucket privado `fotos` da Neon, servidas por `/fotos/[id]/[lado]`. Guarda-se a versão até 2400 px e a quadrada de 1200 px, sem metadados.
+- Fotos no bucket privado `fotos` da Neon, servidas por `/fotos/[id]/[lado]`. Guarda-se a versão até 1600 px e a quadrada de 1000 px, sem metadados (cerca de 0,6 MB por moeda; as antigas ocupam mais).
 - Leitura por IA ligada (26/12/2026): Gemini por REST em `lib/ia/`, `GEMINI_API_KEY` só no servidor; `gemini-3.6-flash`, com `gemini-3.1-flash-lite` de reserva. Sugere só nos campos vazios e não afirma que a moeda existe (falta o catálogo). Simulação antiga em `/nova/exemplo` (só em desenvolvimento). Os termos do Gemini exigem plano pago para quem usa a app na Europa: ativar a faturação antes de o cliente começar.
 - Online em https://lupa-ivory.vercel.app. O domínio tem de estar nos domínios de confiança do Neon Auth, senão o código não é enviado.
 - Estados de conservação (26/12/2026, pedido do Nuno): Muito mau, Mau, Bom, Muito bom, Excelente.
@@ -73,7 +73,12 @@ Primeiro **todo o layout, sem funcionalidades nem ligações por trás**. Só no
 - Recorte pela IA (26/12/2026): a leitura devolve a caixa da moeda (`lib/recorte.ts`); só a versão quadrada é recortada, a original fica inteira. Ao editar uma moeda ainda não há recorte. Luz, nitidez e ajuste à mão ficaram por decidir.
 - A câmara é da própria app (`components/lupa/nova/useCamara.ts`): abre no círculo, o botão tira a foto e depois do verso avança sozinha.
 - A sessão dura 7 dias e renova-se com o uso (a Neon não deixa mudar). `/entrar` redireciona quem já tem sessão.
+- Bandeiras com `flag-icons` e `lib/paises.ts` (29/12/2026). Leitura por IA em `app/api/ler` (cancelável, com ecrã que tapa tudo). Páginas de erro em `app/error.tsx`, `global-error.tsx` e `not-found.tsx`.
+- Custos (consultados 29/12/2026): Neon grátis com 5 GB de fotos e 1 GB de base de dados; o Vercel Hobby é só para uso pessoal ou não comercial (cobrar ao cliente pede Pro, 20 USD/mês).
 - Numista: o plano gratuito da API dá 2000 pedidos por mês, sem pesquisa por imagem. Falta ler a licença: https://en.numista.com/api/license.php
+- Coleção (29/12/2026, pedido do Nuno): o tabuleiro são páginas de 3x4 como as dos álbuns, duas lado a lado quando há largura; com um álbum escolhido segue a ordem das casas. Filtros no desktop: País, Álbum, Ano, Estado, sem a palavra "Todos". As listas com bandeira usam `components/lupa/Escolha.tsx` (um `<option>` não mostra imagens).
+- Os álbuns são uma entrada própria do menu (`/albuns`, a seguir à Coleção), já não estão nas opções (29/12/2026).
+- PWA montada (29/12/2026): manifest, ícones, splash, `sw.js` (só mostra a página sem ligação) e `offline.html` em `public/`. As capturas do handoff ficaram de fora por mostrarem o desenho antigo. O `proxy.ts` deixa estes ficheiros abrir sem sessão. Falta testar em Android e iPhone.
 - Na Vercel têm de estar todas as variáveis do `.env.local` (incluindo `GEMINI_API_KEY`). Falta SMTP próprio.
 - Base de dados: Neon, projeto `lupa-app` (`still-grass-08390753`), branch `production`, variáveis em `.env.local`. Drizzle com `pg` em `lib/db/`; tabelas `album` e `moeda` (`pnpm db:gerar`, `pnpm db:migrar`); o utilizador é `neon_auth.user`. Pedir confirmação antes de alterar a base de dados.
 - Repositório público, por escolha do Nuno: nunca gravar segredos, fotos ou dados reais do cliente.

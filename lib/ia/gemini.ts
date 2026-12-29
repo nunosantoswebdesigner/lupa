@@ -15,7 +15,7 @@ Responde em português de Portugal.
 Em cada campo, "nota" é uma frase muito curta sobre onde o leste ("Lido na legenda") ou o que confirmar ("O último algarismo está gasto"), e "duvida" é verdadeiro quando não tens a certeza.
 "legivel" é falso se não for uma moeda ou não se conseguir ler nada.
 Não digas se a moeda existe ou não, nem fales de preços.
-"caixas" tem uma entrada por foto, pela mesma ordem: [ymin, xmin, ymax, xmax] de 0 a 1000, à volta de toda a moeda e só dela, sem sombras nem fundo. Se numa foto não houver moeda, a entrada é uma lista vazia.`;
+"caixas" tem uma entrada por foto, pela mesma ordem: [ymin, xmin, ymax, xmax] de 0 a 1000, à volta de toda a moeda e só dela, sem sombras nem fundo. Se a moeda estiver num cartão, cápsula ou bolsa, a caixa é só a da moeda, sem o cartão. Se numa foto não houver moeda, a entrada é uma lista vazia.`;
 
 const CAMPO = {
   type: "OBJECT",

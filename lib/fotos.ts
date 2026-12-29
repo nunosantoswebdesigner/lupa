@@ -31,7 +31,8 @@ export async function paraLeitura(ficheiro: File) {
 }
 
 /**
- * Guarda a foto (até 2400 px) e a versão quadrada dos tabuleiros.
+ * Guarda a foto (até 1600 px) e a versão quadrada dos tabuleiros (até 1000 px).
+ * Cerca de 0,6 MB por moeda, com os dois lados.
  * O sharp não copia os metadados, por isso a localização fica de fora.
  */
 export async function guardarFoto(utilizadorId: string, moedaId: string, lado: "frente" | "verso", ficheiro: File, caixa?: Caixa) {
@@ -44,9 +45,9 @@ export async function guardarFoto(utilizadorId: string, moedaId: string, lado: "
     recorte = sharp(data).extract(quadradoDa(caixa, info.width, info.height));
   }
   const [original, quadrada] = await Promise.all([
-    imagem.clone().resize(2400, 2400, { fit: "inside", withoutEnlargement: true }).jpeg({ quality: 90 }).toBuffer(),
+    imagem.clone().resize(1600, 1600, { fit: "inside", withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toBuffer(),
     // Sem caixa, recorta ao centro: a moeda é fotografada dentro do círculo.
-    recorte.resize(1200, 1200, { fit: "cover", withoutEnlargement: Boolean(caixa) }).jpeg({ quality: 85 }).toBuffer(),
+    recorte.resize(1000, 1000, { fit: "cover", withoutEnlargement: Boolean(caixa) }).jpeg({ quality: 82, mozjpeg: true }).toBuffer(),
   ]);
 
   const base = `${utilizadorId}/${moedaId}/${lado}-${randomUUID()}`;

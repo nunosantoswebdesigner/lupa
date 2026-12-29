@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { botao, campo } from "@/components/lupa/botao";
+import { BotaoSubmeter } from "@/components/lupa/BotaoSubmeter";
 import { Cavidade } from "@/components/lupa/Cavidade";
 import { Simbolo } from "@/components/lupa/Logo";
 import { concluirBoasVindas } from "@/lib/acoes/conta";
@@ -41,9 +42,7 @@ export default async function BoasVindas() {
           Email
           <span className="text-base font-normal">{utilizador.email}</span>
         </p>
-        <button type="submit" className={`${botao()} mt-auto`}>
-          Criar a minha coleção
-        </button>
+        <BotaoSubmeter className={`${botao()} mt-auto`}>Criar a minha coleção</BotaoSubmeter>
       </form>
     </main>
   );

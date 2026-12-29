@@ -11,7 +11,9 @@ import { cn } from "@/lib/utils";
 import { botao, campo } from "./botao";
 import { Cavidade } from "./Cavidade";
 import type { Foto } from "./fotos/useFotos";
+import { Escolha } from "./Escolha";
 import { Icone } from "./Icone";
+import { Rodinha } from "./Rodinha";
 import { SeletorEstado } from "./SeletorEstado";
 
 type Props = {
@@ -172,24 +174,29 @@ export function FormMoeda({ titulo, moeda, albuns, fotos, escolher, voltar, bota
           <div className="desk:order-5 desk:col-span-3">
             <SeletorEstado inicial={moeda?.estado ?? null} />
           </div>
-          <label className={`${ETIQUETA} desk:order-6 desk:col-span-3`}>
+          <div className={`${ETIQUETA} desk:order-6 desk:col-span-3`}>
             Álbum
-            <select name="album" value={album} onChange={(e) => setAlbum(e.target.value)} className={campo}>
-              <option value="auto">Automático, pelo país</option>
-              {albuns.map((a) => (
-                <option key={a.id} value={a.id} disabled={a.moedas >= POR_ALBUM && a.id !== moeda?.albumId}>
-                  {a.nome}
-                  {a.moedas >= POR_ALBUM && " (cheio)"}
-                </option>
-              ))}
-              <option value="">Sem álbum</option>
-            </select>
+            <Escolha
+              etiqueta="Álbum"
+              name="album"
+              className="w-full"
+              valor={album}
+              mudar={setAlbum}
+              opcoes={[
+                { valor: "auto", nome: "Automático, pelo país", pais: album === "auto" ? pais : null },
+                ...albuns.map((a) => {
+                  const cheio = a.moedas >= POR_ALBUM;
+                  return { valor: a.id, nome: cheio ? `${a.nome} (cheio)` : a.nome, pais: a.pais, desligada: cheio && a.id !== moeda?.albumId };
+                }),
+                { valor: "sem", nome: "Sem álbum" },
+              ]}
+            />
             {album === "auto" && (
               <span className="text-sm font-normal text-texto-2">
                 {!onde ? "Escreve o país. Sem país, fica sem álbum." : onde.album ? `Vai para ${onde.album.nome}.` : `Vai criar o álbum ${pais.trim()} ${onde.numero}.`}
               </span>
             )}
-          </label>
+          </div>
           <label className={`${ETIQUETA} desk:order-7 desk:col-span-3`}>
             Notas
             <textarea name="notas" rows={3} maxLength={2000} defaultValue={moeda?.notas ?? ""} className={`${campo} h-auto py-2`} />
@@ -202,6 +209,7 @@ export function FormMoeda({ titulo, moeda, albuns, fotos, escolher, voltar, bota
           </p>
           <div className="flex gap-2.5">
             <button type="submit" disabled={aGuardar} className={cn(botao(), "max-desk:flex-1")}>
+              {aGuardar && <Rodinha />}
               {aGuardar ? "A guardar..." : botaoGuardar}
             </button>
             {"href" in voltar && (

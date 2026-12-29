@@ -4,6 +4,7 @@ import { useState, useTransition, type FormEvent } from "react";
 
 import { entrar as entrarComCodigo, pedirCodigo } from "@/lib/acoes/conta";
 import { botao, campo } from "../botao";
+import { Rodinha } from "../Rodinha";
 
 /** Entrada só com o código enviado por email. */
 export function Entrada() {
@@ -40,6 +41,7 @@ export function Entrada() {
           <input type="email" required autoComplete="email" placeholder="nome@exemplo.pt" value={email} onChange={(e) => setEmail(e.target.value)} className={campo} />
         </label>
         <button type="submit" disabled={ocupado} className={botao()}>
+          {ocupado && <Rodinha />}
           Enviar código de entrada
         </button>
         <p role="alert" className="text-sm font-semibold text-cobre empty:hidden">
@@ -70,6 +72,7 @@ export function Entrada() {
         />
       </label>
       <button type="submit" disabled={ocupado} className={botao()}>
+        {ocupado && <Rodinha />}
         Entrar
       </button>
       <button
@@ -83,13 +86,14 @@ export function Entrada() {
       >
         Usar outro email
       </button>
-      <button type="button" className="min-h-11 text-sm font-semibold text-patina-escura underline" onClick={() =>
+      <button type="button" disabled={ocupado} className="flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-patina-escura underline disabled:opacity-50" onClick={() =>
           iniciar(async () => {
             const r = await pedirCodigo(email);
             setAviso(r?.erro ?? "Enviámos um novo código.");
           })
         }
       >
+        {ocupado && <Rodinha />}
         Enviar novo código
       </button>
       <p role="status" className="text-center text-sm text-texto-2">

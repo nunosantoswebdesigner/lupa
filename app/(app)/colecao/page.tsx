@@ -8,11 +8,15 @@ import { Escolher } from "@/components/lupa/colecao/Escolher";
 import { Icone } from "@/components/lupa/Icone";
 import { obterAlbuns, obterMoedas } from "@/lib/dados";
 import { filtrar, um, type Parametros } from "@/lib/dados/filtros";
-import { ano, contagem, frenteDe, paisEAno, rotulo, SEM_FOTO } from "@/lib/dados/formatar";
+import { ano, contagem, frenteDe, rotulo, SEM_FOTO } from "@/lib/dados/formatar";
 import { NOME_ESTADO, type Moeda } from "@/lib/dados/tipos";
+import { lugaresDaPagina, totalPaginas } from "@/lib/paginacao-album";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Coleção" };
+
+/** Altura fixa do nome por baixo de cada casa: uma linha para o valor, outra para o país e o ano. */
+const LEGENDA = "block h-[34px] overflow-hidden";
 
 export default async function Colecao({ searchParams }: { searchParams: Promise<Parametros> }) {
   const parametros = await searchParams;
@@ -21,6 +25,7 @@ export default async function Colecao({ searchParams }: { searchParams: Promise<
 
   const visiveis = filtrar(moedas, parametros);
   const paises = [...new Set(filtrar(moedas, {}).flatMap((m) => m.pais ?? []))];
+  const anos = [...new Set(moedas.flatMap((m) => m.anoInicio ?? []))].sort((a, b) => a - b);
   const escolhida = visiveis.find((m) => m.id === um(parametros.moeda)) ?? visiveis[0];
   const nomeAlbum = (m: Moeda) => albuns.find((a) => a.id === m.albumId)?.nome ?? "Sem álbum";
   const emLista = um(parametros.vista) === "lista";
@@ -38,7 +43,7 @@ export default async function Colecao({ searchParams }: { searchParams: Promise<
             Nova moeda
           </Link>
         </div>
-        <Barra paises={paises} albuns={albuns} />
+        <Barra paises={paises} anos={anos} albuns={albuns} />
       </header>
 
       <div className="flex flex-1 items-stretch">
@@ -52,23 +57,46 @@ export default async function Colecao({ searchParams }: { searchParams: Promise<
             </div>
           ) : (
             <>
-              <ul className={cn("grid grid-cols-2 gap-x-[18px] gap-y-5 desk:grid-cols-[repeat(auto-fill,minmax(130px,1fr))] desk:gap-[26px]", emLista && "desk:hidden")}>
-                {visiveis.map((m) => {
-                  const ativa = m.id === escolhida.id;
-                  return (
-                    <li key={m.id}>
-                      <Escolher id={m.id} escolhida={ativa} className="flex flex-col gap-2 text-center text-sm leading-snug">
-                        <Cavidade foto={frenteDe(m)} className={cn(ativa && "desk:ring-4 desk:ring-patina")} />
-                        <span>
-                          <strong className="text-base font-semibold">{rotulo(m)}</strong>
-                          <br />
-                          {paisEAno(m)}
-                        </span>
-                      </Escolher>
-                    </li>
-                  );
-                })}
-              </ul>
+              {/* Páginas de 3 por 4, como as dos álbuns: lado a lado quando há largura. */}
+              <div className={cn("@container", emLista && "desk:hidden")}>
+                <div className="grid justify-center gap-5 @min-[660px]:grid-cols-[repeat(2,minmax(0,480px))]">
+                {Array.from({ length: Math.max(2, totalPaginas(visiveis.length)) }, (_, i) => (
+                  <section
+                    key={i}
+                    aria-label={`Página ${i + 1}`}
+                    // A segunda página vazia só serve para fazer par: sozinha não aparece.
+                    className={cn("w-full rounded-botao bg-parede p-3 desk:p-4", i >= totalPaginas(visiveis.length) && "hidden @min-[660px]:block")}
+                  >
+                    <ul className="grid grid-cols-3 content-start gap-x-3 gap-y-3">
+                      {lugaresDaPagina(visiveis, i + 1).map((m, lugar) =>
+                        m ? (
+                          <li key={m.id} className="min-w-0">
+                            <Escolher id={m.id} escolhida={m.id === escolhida.id} className="flex flex-col gap-1.5 text-center text-[13px] leading-tight">
+                              <Cavidade foto={frenteDe(m)} className={cn(m.id === escolhida.id && "desk:ring-4 desk:ring-patina")} />
+                              <span className={LEGENDA}>
+                                <strong className="block truncate text-sm font-semibold">{rotulo(m)}</strong>
+                                {/* Sem largura, corta-se o país; o ano fica sempre à vista. */}
+                                <span className="flex justify-center">
+                                  <span className="truncate">{m.pais}</span>
+                                  <span className="flex-none whitespace-pre">{[m.pais && ",", ano(m)].filter(Boolean).join(" ")}</span>
+                                </span>
+                              </span>
+                            </Escolher>
+                          </li>
+                        ) : (
+                          // O lugar vazio guarda o espaço do nome, para as casas ficarem alinhadas.
+                          <li key={lugar} aria-hidden="true" className="flex flex-col gap-1.5">
+                            <Cavidade />
+                            <span className={LEGENDA} />
+                          </li>
+                        ),
+                      )}
+                    </ul>
+                    <p className="mt-3 text-center text-sm text-texto-2">Página {i + 1}</p>
+                  </section>
+                ))}
+                </div>
+              </div>
 
               {emLista && (
                 <table className="w-full border-collapse text-[15px] max-desk:hidden">
@@ -138,7 +166,7 @@ function Vazia() {
       <h1 className="titulo px-5 pt-5 pb-4 text-[32px] desk:px-8 desk:pt-[26px] desk:text-[38px]">Coleção</h1>
       <div className="flex flex-1 flex-col justify-between gap-8 bg-feltro px-5 py-6 desk:px-8">
         <div aria-hidden="true" className="grid w-full max-w-md grid-cols-3 gap-4">
-          {Array.from({ length: 9 }, (_, i) => (
+          {Array.from({ length: 12 }, (_, i) => (
             <Cavidade key={i} />
           ))}
         </div>

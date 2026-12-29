@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import type { Foto } from "../fotos/useFotos";
 import { Icone } from "../Icone";
+import { Rodinha } from "../Rodinha";
 import { useCamara } from "./useCamara";
 
 type Props = {
@@ -19,7 +20,8 @@ const LADOS = ["Frente", "Verso"] as const;
 
 /** Frente e depois verso: centra-se a moeda no círculo e o botão grande tira a foto. */
 export function Captura({ fotos, escolher, seguir }: Props) {
-  const { video, estado, fotografar } = useCamara();
+  const { video, estado, fotografar, zoom, trocarZoom, luz, trocarLuz } = useCamara();
+  const [aFotografar, setAFotografar] = useState(false);
   // Tocar em "Frente" ou "Verso" permite repetir esse lado.
   const [repetir, setRepetir] = useState<number | null>(null);
   const lado = repetir ?? (fotos[0].url ? 1 : 0);
@@ -41,8 +43,10 @@ export function Captura({ fotos, escolher, seguir }: Props) {
   }
 
   async function disparar() {
+    setAFotografar(true);
     const foto = await fotografar();
     if (foto) juntar([foto]);
+    setAFotografar(false);
   }
 
   const parada = completa && fotos[1].url;
@@ -54,7 +58,13 @@ export function Captura({ fotos, escolher, seguir }: Props) {
           <Icone nome="fechar" />
         </Link>
         <h1 className="titulo text-xl">Nova moeda</h1>
-        <span className="size-11" />
+        {luz === null ? (
+          <span className="size-11" />
+        ) : (
+          <button type="button" aria-label="Luz" aria-pressed={luz} onClick={trocarLuz} className="flex size-11 items-center justify-center rounded-full aria-pressed:bg-patina">
+            <Icone nome="flash" />
+          </button>
+        )}
       </header>
 
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-6 bg-[#a9b5b1] p-6 text-tinta">
@@ -65,6 +75,11 @@ export function Captura({ fotos, escolher, seguir }: Props) {
             <img src={parada} alt="Verso" className="absolute inset-0 size-full object-cover" />
           )}
         </div>
+        {zoom !== null && !parada && (
+          <button type="button" onClick={trocarZoom} aria-label={`Ampliação ${zoom} vezes`} className="min-h-11 rounded-full bg-parede px-4 font-semibold">
+            {zoom}x
+          </button>
+        )}
         <p className="text-center font-semibold" aria-live="polite">
           {completa
             ? "Frente e verso prontos"
@@ -106,7 +121,12 @@ export function Captura({ fotos, escolher, seguir }: Props) {
               <input key={lado} type="file" accept="image/*" capture="environment" aria-label={`Fotografar ${LADOS[lado].toLowerCase()}`} className="sr-only" onChange={(e) => juntar(e.target.files)} />
             </label>
           ) : (
-            <button type="button" aria-label={`Fotografar ${LADOS[lado].toLowerCase()}`} onClick={disparar} disabled={estado !== "pronta"} className={`${DISPARO} disabled:opacity-50`} />
+            <button type="button" aria-label={`Fotografar ${LADOS[lado].toLowerCase()}`} onClick={disparar}
+              disabled={estado !== "pronta" || aFotografar}
+              className={`${DISPARO} flex items-center justify-center disabled:opacity-70`}
+            >
+              {(aFotografar || estado === "a-abrir") && <Rodinha />}
+            </button>
           )}
           <button type="button" aria-label={fotos[0].url ? "Continuar sem mais fotos" : "Preencher à mão"} onClick={seguir} className={REDONDO}>
             <Icone nome={fotos[0].url ? "seguinte" : "editar"} />

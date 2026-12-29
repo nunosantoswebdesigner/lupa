@@ -2,6 +2,7 @@ import { guardarPerfil } from "@/lib/acoes/conta";
 
 import type { Utilizador } from "@/lib/dados/tipos";
 import { botao, campo } from "../botao";
+import { BotaoSubmeter } from "../BotaoSubmeter";
 
 export function Avatar({ nome, className }: { nome: string; className: string }) {
   return (
@@ -24,9 +25,7 @@ export function Perfil({ utilizador }: { utilizador: Utilizador }) {
         <input type="email" readOnly defaultValue={utilizador.email} className={`${campo} bg-feltro/40`} />
       </label>
       <p className="text-sm text-texto-2">É neste email que recebes o código de entrada.</p>
-      <button type="submit" className={`${botao()} mt-auto desk:mt-0 desk:self-start`}>
-        Guardar alterações
-      </button>
+      <BotaoSubmeter className={`${botao()} mt-auto desk:mt-0 desk:self-start`}>Guardar alterações</BotaoSubmeter>
     </form>
   );
 }
