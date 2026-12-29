@@ -32,6 +32,9 @@ export function EditarAlbum({ album, moedas = 0, paises, classeBotao, etiqueta, 
   const [aGuardar, iniciar] = useTransition();
   const [erro, setErro] = useState("");
   const lista = useId();
+  // Sem número, o álbum tem nome próprio.
+  const nomeInicial = album && album.numero === null ? album.nome : "";
+  const [nome, setNome] = useState(nomeInicial);
 
   function guardar(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
@@ -58,6 +61,7 @@ export function EditarAlbum({ album, moedas = 0, paises, classeBotao, etiqueta, 
         onOpenChange={(v) => {
           setAberto(v);
           setErro("");
+          setNome(nomeInicial);
         }}
       >
         <Dialog.Trigger aria-label={etiqueta} className={classeBotao}>
@@ -68,22 +72,33 @@ export function EditarAlbum({ album, moedas = 0, paises, classeBotao, etiqueta, 
           <Dialog.Popup className={FOLHA}>
             <Dialog.Title className="titulo text-2xl">{album ? `Editar ${album.nome}` : "Novo álbum"}</Dialog.Title>
             <form onSubmit={guardar} className="flex flex-col gap-4">
-              <div className="grid grid-cols-[minmax(0,1fr)_110px] gap-3">
+              <div className={nome.trim() ? "grid gap-3" : "grid grid-cols-[minmax(0,1fr)_110px] gap-3"}>
                 <label className="flex flex-col gap-1.5 text-sm font-semibold">
                   País
                   <input name="pais" required autoFocus list={lista} defaultValue={album?.pais ?? ""} placeholder="Portugal" className={campo} />
                 </label>
-                <label className="flex flex-col gap-1.5 text-sm font-semibold">
-                  Número
-                  <input name="numero" type="number" min={1} inputMode="numeric" defaultValue={album?.numero ?? ""} placeholder="Auto" className={campo} />
-                </label>
+                {!nome.trim() && (
+                  <label className="flex flex-col gap-1.5 text-sm font-semibold">
+                    Número
+                    <input name="numero" type="number" min={1} inputMode="numeric" defaultValue={album?.numero ?? ""} placeholder="Auto" className={campo} />
+                  </label>
+                )}
               </div>
+              <label className="flex flex-col gap-1.5 text-sm font-semibold">
+                Nome (opcional)
+                <input name="nome" maxLength={60} value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Portugal Comemorativo" className={campo} />
+              </label>
               <datalist id={lista}>
                 {paises.map((p) => (
                   <option key={p} value={p} />
                 ))}
               </datalist>
-              <p className="text-sm text-texto-2">Sem número, fica o seguinte desse país. Cada álbum leva {POR_ALBUM} moedas.</p>
+              <p className="text-sm text-texto-2">
+                {nome.trim()
+                  ? "A bandeira é a do país. As moedas novas não entram aqui sozinhas: escolhes este álbum na moeda."
+                  : "Sem número, fica o seguinte desse país."}{" "}
+                Cada álbum leva {POR_ALBUM} moedas.
+              </p>
               <p role="alert" className="text-sm font-semibold text-cobre empty:hidden">
                 {erro}
               </p>

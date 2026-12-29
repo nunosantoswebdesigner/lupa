@@ -1,4 +1,7 @@
-/** Álbuns por país: "Portugal 1", "Portugal 2". Serve no servidor e no browser. */
+/**
+ * Álbuns por país: "Portugal 1", "Portugal 2". Um álbum pode ter nome próprio ("Portugal Comemorativo"):
+ * fica sem número e só recebe as moedas que a pessoa lá puser. Serve no servidor e no browser.
+ */
 import { POR_PAGINA } from "../paginacao-album";
 import type { Album } from "./tipos";
 
@@ -16,7 +19,7 @@ export const proximoNumero = (albuns: Album[], pais: string) => Math.max(0, ...d
 
 /** Para onde vai uma moeda deste país: o primeiro álbum com lugar, ou um novo. */
 export function destino(albuns: Album[], pais: string) {
-  const comLugar = doPais(albuns, pais).find((a) => a.moedas < POR_ALBUM);
+  const comLugar = doPais(albuns, pais).find((a) => a.numero !== null && a.moedas < POR_ALBUM);
   return comLugar ? { album: comLugar, numero: null } : { album: null, numero: proximoNumero(albuns, pais) };
 }
 
