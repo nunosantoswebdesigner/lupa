@@ -6,8 +6,8 @@ import type { Moeda } from "./tipos";
 export type Parametros = Record<string, string | string[] | undefined>;
 
 export const ORDENS = [
-  ["recentes", "Guardadas há menos tempo"],
   ["antigas", "Guardadas há mais tempo"],
+  ["recentes", "Guardadas há menos tempo"],
   ["ano", "Ano, do mais antigo"],
   ["ano-desc", "Ano, do mais recente"],
 ] as const;
@@ -47,7 +47,8 @@ export function filtrar(moedas: Moeda[], p: Parametros) {
   return lista.sort((a, b) => {
     if (ordem === "ano") return (a.anoInicio ?? Infinity) - (b.anoInicio ?? Infinity);
     if (ordem === "ano-desc") return (b.anoInicio ?? -Infinity) - (a.anoInicio ?? -Infinity);
-    const recentes = b.criadoEm.localeCompare(a.criadoEm);
-    return ordem === "antigas" ? -recentes : recentes;
+    // Como num álbum: a primeira guardada fica em primeiro.
+    const antigas = a.criadoEm.localeCompare(b.criadoEm);
+    return ordem === "recentes" ? -antigas : antigas;
   });
 }

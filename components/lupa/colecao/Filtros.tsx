@@ -25,7 +25,7 @@ export function Filtros({ albuns }: { albuns: Album[] }) {
     mudar((p) => {
       for (const chave of CHAVES) p.delete(chave);
       for (const [chave, valor] of dados) {
-        if (typeof valor === "string" && valor && valor !== "recentes") p.append(chave, valor);
+        if (typeof valor === "string" && valor && valor !== "antigas") p.append(chave, valor);
       }
     });
     setAberto(false);
@@ -58,7 +58,7 @@ export function Filtros({ albuns }: { albuns: Album[] }) {
             <div className="flex flex-1 flex-col gap-6 overflow-y-auto px-5 pt-1 pb-5">
               <label className="flex flex-col gap-1.5 text-sm font-semibold">
                 Ordenar por
-                <select name="ordem" defaultValue={atuais.get("ordem") ?? "recentes"} className={campo}>
+                <select name="ordem" defaultValue={atuais.get("ordem") ?? "antigas"} className={campo}>
                   {ORDENS.map(([valor, nome]) => (
                     <option key={valor} value={valor}>
                       {nome}

@@ -1,4 +1,5 @@
 import { Cavidade } from "../Cavidade";
+import { Rodinha } from "../Rodinha";
 
 /** Espera enquanto a IA lê as fotos. */
 export function ALer({ foto }: { foto: string | null }) {
@@ -11,9 +12,10 @@ export function ALer({ foto }: { foto: string | null }) {
           <span className="absolute inset-0 rounded-full border-[14px] border-patina bg-parede/20" />
         </span>
       </div>
-      <div>
+      <div className="flex flex-col items-center gap-2">
+        <Rodinha />
         <p className="titulo text-2xl">A ler a moeda</p>
-        <p className="mt-1 text-texto-2">Procuro o país, o ano e o valor facial.</p>
+        <p className="text-texto-2">Procuro o país, o ano e o valor facial. Espera um momento.</p>
       </div>
     </div>
   );

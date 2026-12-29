@@ -1,5 +1,6 @@
 "use client";
 
+import { Dialog } from "@base-ui/react/dialog";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
@@ -50,6 +51,8 @@ function Passos({ albuns, moedas, outra }: Props & { outra: () => void }) {
     const este = (pedido.current = new AbortController());
     setErroLeitura("");
     setALer(true);
+    // O ecrã fica bloqueado enquanto se espera, por isso a espera tem de acabar.
+    const limite = setTimeout(() => este.abort("demorou"), 60_000);
     try {
       const resposta = await fetch("/api/ler", { method: "POST", body: dados, signal: este.signal });
       const r = (await resposta.json()) as { leitura?: Leitura; erro?: string };
@@ -57,15 +60,14 @@ function Passos({ albuns, moedas, outra }: Props & { outra: () => void }) {
       setLeitura(r.leitura);
       await Promise.all(lidos.map((f, i) => recortar(f, r.leitura!.caixas?.[i])));
     } catch (erro) {
-      if (este.signal.aborted) return;
-      setErroLeitura(erro instanceof Error && erro.message ? erro.message : "Não foi possível ler as fotos. Preenche à mão ou tenta outra vez.");
+      const demorou = este.signal.reason === "demorou";
+      // Cancelado porque se saiu do ecrã ou começou outra leitura.
+      if (este.signal.aborted && !demorou) return;
+      setErroLeitura(!demorou && erro instanceof Error && erro.message ? erro.message : "Não foi possível ler as fotos. Preenche à mão ou tenta outra vez.");
+    } finally {
+      clearTimeout(limite);
     }
     if (pedido.current === este) setALer(false);
-  }
-
-  function cancelarLeitura() {
-    pedido.current?.abort();
-    setALer(false);
   }
 
   function seguir() {
@@ -144,17 +146,14 @@ function Passos({ albuns, moedas, outra }: Props & { outra: () => void }) {
           <Captura fotos={fotos} escolher={escolher} seguir={seguir} />
         </div>
       )}
-      {aLer && (
-        // Tapa tudo, incluindo o menu: enquanto a IA lê, só se pode esperar ou desistir.
-        <div className="fixed inset-0 z-50 flex flex-col bg-feltro">
-          <ALer foto={fotos[0].url} />
-          <div className="flex justify-center bg-parede px-5 pt-3 pb-[calc(16px+env(safe-area-inset-bottom))]">
-            <button type="button" onClick={cancelarLeitura} className={cn(botao({ tipo: "secundario" }), "w-full max-w-xs")}>
-              Preencher à mão
-            </button>
-          </div>
-        </div>
-      )}
+      {/* Bloqueia tudo, incluindo o menu e o teclado: enquanto a IA lê, só se pode esperar. */}
+      <Dialog.Root open={aLer} disablePointerDismissal>
+        <Dialog.Portal>
+          <Dialog.Popup aria-label="A ler a moeda" className="fixed inset-0 z-50 flex flex-col bg-feltro">
+            <ALer foto={fotos[0].url} />
+          </Dialog.Popup>
+        </Dialog.Portal>
+      </Dialog.Root>
       <div className={cn(!capturado && "max-desk:hidden")}>
         <FormMoeda
           titulo="Nova moeda"
